@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><title>Solstice</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Solstice">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#B8582F">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="claude:search" content="Solstice, a private daily mood tracker. Log mood from very low to very high, depression level and symptoms, energy, irritability, anxiety, sleep hours, medication, a habit tracker and notes, with a weekly 9-question check. Review a colored month calendar and trend charts. Data stays in the browser, with copy-paste backup and a summary to share. Looks like a clean paper mood chart with blue-to-amber colors, similar to a mood diary or journal tracker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -445,6 +451,107 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 #setup .sunav .btn{flex:1;min-height:52px;font-size:16px;border-radius:16px}
 #welcome input#welcomeName{text-align:center;background:var(--surface)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* animated how-to player */
+.plr{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.plr .ph{position:relative;width:min(236px,64vw);aspect-ratio:236/456;border-radius:36px;background:#17120F;padding:7px;box-shadow:0 12px 32px rgba(60,30,10,.30);cursor:pointer}
+.plr .stg{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#1c1c1e;font:500 10.5px/1.25 -apple-system,system-ui,"SF Pro Text",Roboto,sans-serif}
+.plr .sc{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.plr .sc.on{opacity:1}
+.plr .fg{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(30,30,30,.30);border:2px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.35);transition:left .7s ease,top .7s ease,opacity .3s;z-index:9;pointer-events:none}
+.plr .fg::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #E0662F;opacity:0}
+.plr .fg.tp{animation:fgtap .5s ease}
+.plr .fg.tp::after{animation:fgping .8s ease-out}
+@keyframes fgtap{0%{transform:scale(1)}40%{transform:scale(.7)}100%{transform:scale(1)}}
+@keyframes fgping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+.plr .sc.on .hit{animation:hitpress .45s ease .8s 1}
+@keyframes hitpress{0%{filter:none}40%{filter:brightness(.82)}100%{filter:none}}
+.plr .pcap{font-size:14.5px;line-height:1.4;color:var(--ink);text-align:center;max-width:320px;min-height:4.2em}
+.plr .pdots{display:flex;gap:2px}
+.plr .pdots button{width:24px;height:24px;border:0;background:none;padding:0;position:relative;cursor:pointer}
+.plr .pdots button::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--line)}
+.plr .pdots button.on::after{background:var(--accent)}
+/* Safari mock */
+.sfp{position:absolute;inset:0;background:linear-gradient(180deg,#FBEFE0,#FAF3EA);display:flex;flex-direction:column;align-items:center;padding-top:70px;gap:6px;text-align:center;color:#33241D}
+.sfp b{font:700 16px "Space Grotesk",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sfp i{font-style:normal;font-size:9.5px;color:#78655A}
+.sfp u{display:block;width:150px;height:8px;border-radius:4px;background:#EADBCB;margin-top:10px;text-decoration:none}.sfp u.s{width:110px;margin-top:2px}
+.sfbar{position:absolute;left:10px;right:10px;bottom:10px;height:38px;border-radius:19px;background:rgba(244,244,247,.94);box-shadow:0 1px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px}
+.sfurl{font-size:11px;color:#222}
+.sfmore{width:26px;height:26px;border-radius:50%;background:#E3E3E8;display:flex;align-items:center;justify-content:center;gap:2px}
+.sfmore i{width:3.4px;height:3.4px;border-radius:50%;background:#222;display:block}
+.sfdim{position:absolute;inset:0;background:rgba(0,0,0,.22)}.sfdim.d2{background:rgba(0,0,0,.38)}
+.sfmenu{position:absolute;right:10px;bottom:56px;width:132px;border-radius:16px;background:#F5F5F8;box-shadow:0 6px 22px rgba(0,0,0,.28);padding:4px 0;overflow:hidden}
+.sfmenu span{display:block;padding:8px 14px;font-size:11.5px}
+.sfmenu span+span{border-top:1px solid #E1E1E6}
+.shs{position:absolute;left:0;right:0;bottom:0;top:19%;background:#F2F2F7;border-radius:18px 18px 0 0;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.shg{width:34px;height:4px;border-radius:2px;background:#C7C7CC;align-self:center}
+.shh{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px}
+.shh img{border-radius:7px}.shh b{display:block;font-size:11px}.shh i{font-style:normal;font-size:9px;color:#8A8A8E}
+.shr{display:flex;gap:10px;padding:2px 4px}.shr em{width:36px;height:36px;border-radius:50%;background:#D8D8DE}
+.shl{background:#fff;border-radius:12px;overflow:hidden}
+.shl span{display:block;padding:10px 12px;font-size:11.5px}
+.shl span+span{border-top:1px solid #ECECF0}
+.adp{position:absolute;inset:0;background:#F2F2F7;padding:12px 10px;display:flex;flex-direction:column;gap:10px}
+.adh{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;padding-top:12px}.adh b{font-size:11px}
+.adh span{color:#007AFF}.adh .add{font-weight:700;padding:4px 6px;border-radius:8px}
+.adc{background:#fff;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px}
+.adc img{border-radius:10px}.adc b{display:block;font-size:12.5px}.adc i{font-style:normal;font-size:9.5px;color:#8A8A8E}
+.adc.tg{justify-content:space-between;font-size:11.5px}
+.adc.tg em{width:38px;height:23px;border-radius:12px;background:#34C759;position:relative}
+.adc.tg em::after{content:"";position:absolute;right:2px;top:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.adp p{margin:0;font-size:9px;color:#8A8A8E;padding:0 6px}
+.hsc{position:absolute;inset:0;background:linear-gradient(160deg,#41567F,#9A6B8E 55%,#E39B6B)}
+.hsg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:58px 12px}
+.hsg u,.hsg .sol{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.35);display:block;justify-self:center;text-decoration:none}
+.hsg u:nth-child(3n){background:rgba(255,255,255,.5)}
+.hsg .sol{background:none;animation:solpop .7s cubic-bezier(.2,1.6,.4,1) both}
+.hsg .sol img{border-radius:10px;display:block}
+@keyframes solpop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+/* app mock */
+.ap{position:absolute;inset:0;background:#FAF3EA;color:#33241D;padding:26px 9px 0}
+.ap .aph{display:flex;flex-direction:column;gap:1px;margin-bottom:7px}
+.ap .aph i{font-style:normal;font-size:7.5px;letter-spacing:.14em;color:#B8582F;font-weight:700}
+.ap .aph b{font:700 15px "Space Grotesk",system-ui,sans-serif}
+.ap .apt{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#F3E7D8;border-radius:10px;padding:3px}
+.ap .ab{display:flex;align-items:center;justify-content:center;text-align:center;min-height:26px;font-size:8.5px;border-radius:8px;padding:2px;color:#78655A;font-weight:600;line-height:1.1}
+.ap .ab.on{background:#B8582F;color:#fff}
+.ap .ac{background:#FFFDF9;border:1px solid #EADBCB;border-radius:12px;padding:9px;margin-top:8px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ap .ac>b,.ap .al b{font-size:10.5px}
+.ap .al{display:flex;align-items:center;justify-content:space-between}
+.ap .pill{font-size:8.5px;font-weight:700;color:#B8582F;background:#F6DFD0;border-radius:10px;padding:4px 10px}.ap .pill.on{background:#B8582F;color:#fff}
+.ap .mu{margin:0;font-size:9px;color:#78655A;line-height:1.35}.ap .mu.ok{color:#2E6B3A;font-weight:600}
+.ap .lb{font-size:8.5px;color:#78655A;margin-top:2px}
+.ap .sub{font-size:8.5px;color:#78655A;font-weight:600}
+.ap .ai{height:24px;border:1px solid #D9C7B3;border-radius:7px;background:#fff;display:flex;align-items:center;padding:0 7px;font-size:9.5px;overflow:hidden;white-space:nowrap}
+.ap .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ap .sg .ab{background:#F3E7D8;min-height:22px}.ap .sg .ab.on{background:#B8582F}
+.ap .tl{display:flex;gap:5px;flex-wrap:wrap}
+.ap .mt{width:46px;height:36px;border:1px solid #EADBCB;border-radius:9px;background:#fff;font-size:7.5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;color:#33241D}
+.ap .mt.new{background:#F6DFD0;border-color:#B8582F;animation:tilein .6s ease .2s both}
+@keyframes tilein{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.ap .ch{display:flex;gap:5px;flex-wrap:wrap}
+.ap .chip{font-size:8.5px;border:1px dashed #C9B49D;border-radius:12px;padding:5px 9px;background:#fff}
+.ap .sug{display:flex;flex-direction:column;border:1px solid #EADBCB;border-radius:9px;overflow:hidden}
+.ap .sug span{padding:6px 8px;display:flex;flex-direction:column;background:#fff}.ap .sug span+span{border-top:1px solid #EADBCB}
+.ap .sug b{font-size:9.5px}.ap .sug i{font-style:normal;font-size:8px;color:#78655A}
+.ap .abtn{background:#B8582F;color:#fff;font-weight:700;font-size:9.5px;border-radius:9px;padding:8px 6px;text-align:center;margin-top:3px}
+.ap .dots{display:inline-block;overflow:hidden;white-space:nowrap;letter-spacing:1px;animation:typing 1.8s steps(10) .6s both}
+.ap .dots.d2{animation-delay:1.6s}
+@keyframes typing{0%{max-width:0}100%{max-width:140px}}
+.ap .typ{display:inline-block;overflow:hidden;white-space:nowrap;animation:typing 1s steps(4) .5s both}
+.ap .anv{position:absolute;left:0;right:0;bottom:0;height:34px;background:#FFFDF9;border-top:1px solid #EADBCB;display:flex;justify-content:space-around;align-items:center;font-size:8px;color:#78655A}
+.ap .anv .on{color:#B8582F;font-weight:700}
+.ap .file{margin-top:8px;background:#FFFDF9;border:1px solid #B8582F;border-radius:12px;padding:9px;display:flex;align-items:center;gap:8px;animation:tilein .6s ease .3s both}
+.ap .file b{display:block;font-size:8.5px;word-break:break-all}.ap .file i{font-style:normal;font-size:8px;color:#78655A}
+.ap .file .fi{flex:0 0 22px;height:28px;border-radius:5px;background:#F6DFD0;border:1px solid #B8582F}
+.ap .file .ck{color:#2E6B3A;font-weight:700;font-size:14px}
+.fpk{position:absolute;inset:0;background:#F2F2F7;padding:34px 0 0}
+.fph{display:flex;justify-content:space-between;align-items:center;padding:0 12px 10px;font-size:10.5px}.fph span{color:#007AFF;min-width:34px}
+.fpl{background:#fff;margin:0 10px;border-radius:12px;overflow:hidden}
+.fpl span{display:flex;align-items:center;gap:8px;padding:11px 10px;font-size:9.5px;word-break:break-all}
+.fpl span+span{border-top:1px solid #ECECF0}
+.fpl i{flex:0 0 18px;height:22px;border-radius:4px;background:#D8D8DE}.fpl i.mv{background:#F6DFD0;border:1px solid #B8582F}
+@media (prefers-reduced-motion:reduce){.plr .fg.tp,.plr .fg.tp::after,.plr .sc.on .hit{animation:none}}
 </style></head><body>
 
 <div class="wrap" id="app">
@@ -504,7 +611,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.4.0';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
 const ENERGY=['Very low','Low','Okay','High','Very high'];
@@ -554,7 +661,7 @@ const TIMES=['Morning','Afternoon','Evening','Late night'];
 const PHQ_Q=['Little interest or pleasure in doing things','Feeling down, depressed, or hopeless','Trouble falling or staying asleep, or sleeping too much','Feeling tired or having little energy','Poor appetite or overeating','Feeling bad about yourself, or that you are a failure or have let yourself or your family down','Trouble concentrating on things, such as reading or watching television','Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual','Thoughts that you would be better off dead, or of hurting yourself in some way'];
 const PHQ_A=['Not at all','Several days','More than half the days','Nearly every day'];
 const HELP988='<b>If you are thinking about hurting yourself or feel unsafe,</b> you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) at any time, or chat at <a href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a>. If you are in immediate danger, call 911.';
-function freshDb(){return {entries:{},phq:{},settings:{meds:[],tags:DEFAULT_TAGS.slice(),symptoms:DEFAULT_SYMPTOMS.slice(),hTriggers:DEFAULT_TRIG.slice(),hHelped:DEFAULT_HELP.slice(),habitLabel:'Habit',showHabit:false,habitOffer:{state:'pending',next:''},theme:'system',reminder:{on:false,time:'21:00',days:[0,1,2,3,4,5,6]},habitInSummary:false,habitNote:'',pin:null,lastBackup:null,welcomed:false,careList:DEFAULT_CARE.slice(),actList:DEFAULT_ACTS.slice(),pplList:DEFAULT_PPL.slice(),icons:{},medCats:{},sec:{care:true,acts:true,good:true,sleepx:true,photos:true},moodStyle:'sunmoon',palette:'terracotta',name:'',anim:true,msgs:true}};}
+function freshDb(){return {entries:{},phq:{},settings:{meds:[],tags:DEFAULT_TAGS.slice(),symptoms:DEFAULT_SYMPTOMS.slice(),hTriggers:DEFAULT_TRIG.slice(),hHelped:DEFAULT_HELP.slice(),habitLabel:'Habit',showHabit:false,habitOffer:{state:'pending',next:''},theme:'system',reminder:{on:false,time:'21:00',days:[0,1,2,3,4,5,6]},backupRem:{on:false,day:0,time:'18:00'},habitInSummary:false,habitNote:'',pin:null,lastBackup:null,welcomed:false,careList:DEFAULT_CARE.slice(),actList:DEFAULT_ACTS.slice(),pplList:DEFAULT_PPL.slice(),icons:{},medCats:{},sec:{care:true,acts:true,good:true,sleepx:true,photos:true},moodStyle:'sunmoon',palette:'terracotta',name:'',anim:true,msgs:true}};}
 let db=freshDb();
 let storageOK=true;
 const ui={hday:null,v:null,phqOpen:false,phqDraft:[],tab:'today',day:null,month:'',range:30,pinForm:false,unlocked:false,bannerOff:false,renderedDay:'',exportKind:'',hiddenAt:0,closed:{},closedDay:'',optTab:'look',edit:null,draft:[]};
@@ -585,7 +692,7 @@ const CAP=window.Capacitor;
 const NATIVE=!!(CAP&&typeof CAP.isNativePlatform==='function'&&CAP.isNativePlatform());
 function plug(n){try{return (CAP.Plugins&&CAP.Plugins[n])||(CAP.registerPlugin?CAP.registerPlugin(n):null);}catch(e){return null;}}
 const LN=NATIVE?plug('LocalNotifications'):null;
-const RID=1000,SNOOZE_ID=999,TEST_ID=998,CHANNEL='daily';
+const RID=1000,SNOOZE_ID=999,TEST_ID=998,BK_ID=997,CHANNEL='daily',BK_CH='backup';
 const rem={status:'',next:'',exact:null,timer:0,ready:false};
 /* theme */
 const hostTheme=document.documentElement.getAttribute('data-theme');
@@ -769,6 +876,7 @@ async function remSetup(){
   try{LN.addListener('localNotificationActionPerformed',onRemAction);}catch(e){}
   try{
     await LN.createChannel({id:CHANNEL,name:'Daily check-in',description:'Reminder to log your daily check-in',importance:3,visibility:0,vibration:true});
+    try{await LN.createChannel({id:BK_CH,name:'Weekly backup',description:'Weekly reminder to save a private backup',importance:3,visibility:0,vibration:true});}catch(e){}
     await LN.registerActionTypes({types:[{id:'REMINDER',actions:[{id:'snooze',title:'Remind me in 1 hour'}]}]});
     rem.ready=true;
   }catch(e){}
@@ -778,6 +886,7 @@ function remNote(id,body,at,exact){
 }
 function onRemAction(ev){
   if(ev&&ev.actionId==='snooze'){remSnooze();return;}
+  if(ev&&ev.notification&&ev.notification.id===BK_ID){ui.day=null;ui.optTab='data';ui.tab='options';try{location.hash='#options';}catch(e){}if(ui.unlocked)showTab('options');return;}
   ui.day=null;ui.tab='today';
   try{if(location.hash!=='#today')location.hash='#today';}catch(e){}
   if(ui.unlocked)showTab('today');
@@ -798,6 +907,7 @@ async function remReschedule(){
   if(!LN)return;
   const r=db.settings.reminder;
   rem.next='';
+  bkSchedule();
   try{
     await remSetup();
     try{
@@ -878,6 +988,7 @@ function load(){
     const ho=db.settings.habitOffer;
     if(!ho||typeof ho!=='object'||['pending','snoozed','never','added'].indexOf(ho.state)<0)db.settings.habitOffer={state:db.settings.showHabit?'added':'pending',next:''};
     if(['system','light','dark'].indexOf(db.settings.theme)<0)db.settings.theme='system';
+    {const bk=db.settings.backupRem;if(!bk||typeof bk!=='object')db.settings.backupRem=df.backupRem;else{bk.on=bk.on===true;if(!(Number.isInteger(bk.day)&&bk.day>=0&&bk.day<=6))bk.day=0;if(typeof bk.time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(bk.time))bk.time='18:00';}}
     const rm=db.settings.reminder;
     if(!rm||typeof rm!=='object')db.settings.reminder=df.reminder;
     else{
@@ -940,8 +1051,9 @@ function renderBanner(){
   if(hasSample())h+='<div class="note"><span>You are looking at example data.</span><button class="btn" data-act="sample-clear">Remove it</button></div>';
   const real=Object.keys(realEntries()).length;
   const lb=db.settings.lastBackup;
-  const stale=!lb||(Date.now()-new Date(lb).getTime()>14*864e5);
-  if(!ui.bannerOff&&real>=5&&stale&&storageOK)h+='<div class="note"><span>Your entries live only on this device. Save a private backup so you do not lose them.</span><span class="row"><button class="btn" data-act="go" data-to="options" data-opt="data">Back up</button><button class="btn" data-act="banner-off">Later</button></span></div>';
+  const bkr=db.settings.backupRem&&db.settings.backupRem.on;
+  const stale=!lb||(Date.now()-new Date(lb).getTime()>(bkr?7:14)*864e5);
+  if(!ui.bannerOff&&real>=(bkr?1:5)&&stale&&storageOK)h+='<div class="note"><span>Your entries live only on this device. Save a private backup so you do not lose them.</span><span class="row"><button class="btn" data-act="go" data-to="options" data-opt="data">Back up</button><button class="btn" data-act="banner-off">Later</button></span></div>';
   el.innerHTML=h;
 }
 
@@ -1666,9 +1778,159 @@ function medSugHtml(q){
   return r.map(x=>{const m=MEDDB[x.i],c=medCatInfo(m[0]);
     return `<button type="button" class="msug" data-act="med-pick" data-i="${x.i}" data-k="${x.k}" style="--tc:${c[3]}">${iconSvg(c[2])}<span class="mst"><b>${esc(m[1])}</b>${m[2].length?`<span class="msb">${esc(m[2].slice(0,3).join(', '))}</span>`:''}</span><span class="msc">${esc(c[1])}</span></button>`;}).join('');
 }
-const SU_STEPS=6;
+/* animated how-to mockups used by the setup tour and the iPhone Home Screen guide */
+const TOUCH_ICON='data:image/png;base64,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';
+function isIOS(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function isStandalone(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}}
+function needA2hs(){return !NATIVE&&isIOS()&&!isStandalone();}
+/* one small app screen: tab index 0..2 on the Options page */
+function apx(tab,inner,extra){
+  const T=['Look and feel','Check-in','Data and privacy'];
+  return `<div class="ap"><div class="aph"><i>OPTIONS</i><b>Make it yours</b></div>
+  <div class="apt">${T.map((t,i)=>`<span class="ab${i===tab?' on':''}${(extra&&extra.hit===i)?' hit':''}">${t}</span>`).join('')}</div>
+  ${inner}<div class="anv"><span>Check-in</span><span>History</span><span>Trends</span><span class="on">Options</span></div></div>`;
+}
+const BK_FILE='solstice-'+(new Date().toISOString().slice(0,10))+'.moodvault';
+const PLR={
+ a2hs:[
+  {cap:'Open the page in Safari. Tap the \u2022\u2022\u2022 button at the bottom right.',tap:'.hit',html:`<div class="sfp"><img src="${TOUCH_ICON}" width="46" height="46" alt=""><b>Solstice</b><i>The longest nights, the brightest days.</i><u></u><u class="s"></u></div><div class="sfbar"><span class="sfurl">yourname.github.io</span><span class="sfmore hit"><i></i><i></i><i></i></span></div>`},
+  {cap:'In the menu, tap Share.',tap:'.hit',html:`<div class="sfp"><img src="${TOUCH_ICON}" width="46" height="46" alt=""><b>Solstice</b><i>The longest nights, the brightest days.</i></div><div class="sfdim"></div><div class="sfmenu"><span>New Tab</span><span class="hit">Share</span><span>Add Bookmark</span><span>Find on Page</span></div><div class="sfbar"><span class="sfurl">yourname.github.io</span><span class="sfmore"><i></i><i></i><i></i></span></div>`},
+  {cap:'Scroll down the list if you need to, then tap Add to Home Screen.',tap:'.hit',html:`<div class="sfp"><img src="${TOUCH_ICON}" width="46" height="46" alt=""></div><div class="sfdim d2"></div><div class="shs"><div class="shg"></div><div class="shh"><img src="${TOUCH_ICON}" width="30" height="30" alt=""><span><b>Solstice</b><i>yourname.github.io</i></span></div><div class="shr"><em></em><em></em><em></em><em></em></div><div class="shl"><span>Copy</span><span>Add Bookmark</span><span class="hit">Add to Home Screen</span><span>Find on Page</span></div></div>`},
+  {cap:'Leave Open as Web App switched on, then tap Add.',tap:'.hit',html:`<div class="adp"><div class="adh"><span>Cancel</span><b>Add to Home Screen</b><span class="hit add">Add</span></div><div class="adc"><img src="${TOUCH_ICON}" width="44" height="44" alt=""><span><b>Solstice</b><i>yourname.github.io</i></span></div><div class="adc tg"><span>Open as Web App</span><em></em></div><p>An icon will be added to your Home Screen so you can quickly access this website.</p></div>`},
+  {cap:'Solstice is now on your Home Screen. Open it from there from now on.',tap:'.hit',html:`<div class="hsc"><div class="hsg"><u></u><u></u><u></u><u></u><u></u><u></u><span class="sol hit"><img src="${TOUCH_ICON}" width="40" height="40" alt=""></span><u></u><u></u><u></u><u></u><u></u></div></div>`}
+ ],
+ tags:[
+  {cap:'Open Options, then tap the Check-in tab.',tap:'.hit',html:apx(0,`<div class="ac"><b>Appearance</b><div class="sg"><span class="ab on">System</span><span class="ab">Light</span><span class="ab">Dark</span></div></div><div class="ac"><b>Look and feel</b><div class="ai"></div></div>`,{hit:1})},
+  {cap:'Find Tags and tap Edit.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Tags</b><span class="pill hit">Edit</span></div><div class="tl"><span class="mt">Stress</span><span class="mt">Exercise</span><span class="mt">Caffeine</span><span class="mt">Social</span></div></div>`)},
+  {cap:'Tap an idea to add it. Or type your own.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Tags</b><span class="pill on">Editing</span></div><div class="tl"><span class="mt">Stress</span><span class="mt">Exercise</span><span class="mt">Caffeine</span></div><div class="sub">Ideas, tap to add</div><div class="ch"><span class="chip hit">+ Busy day</span><span class="chip">+ Quiet day</span><span class="chip">+ Travel</span></div></div>`)},
+  {cap:'It joins the list. Tap Save changes when you are done.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Tags</b><span class="pill on">Editing</span></div><div class="tl"><span class="mt">Stress</span><span class="mt">Exercise</span><span class="mt">Caffeine</span><span class="mt new">Busy day</span></div><div class="ch"><span class="chip">+ Quiet day</span><span class="chip">+ Travel</span></div><span class="abtn hit">Save changes</span></div>`)}
+ ],
+ meds:[
+  {cap:'In Options, open the Check-in tab and find Medications. Tap Edit.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill hit">Edit</span></div><p class="mu">No medications added yet.</p></div>`)},
+  {cap:'Start typing a name. Brand or generic both work. Tap the one you want.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span class="typ">sero</span></div><div class="sug"><span><b>Paroxetine</b><i>Paxil, Pexeva</i></span><span class="hit"><b>Quetiapine</b><i>Seroquel, Seroquel XR</i></span></div></div>`)},
+  {cap:'Tap a common strength. Check it against your label.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel)</span></div><div class="sub">Common strengths</div><div class="ch"><span class="chip">25 mg</span><span class="chip">50 mg</span><span class="chip hit">100 mg</span><span class="chip">200 mg</span></div></div>`)},
+  {cap:'Optional: tap how often you take it.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel) 100 mg</span></div><div class="sub">How often</div><div class="ch"><span class="chip">Once a day</span><span class="chip hit">Twice a day</span><span class="chip">As needed</span></div></div>`)},
+  {cap:'Tap Add. It now shows up in your daily check-in.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel) 100 mg \u00B7 twice daily</span></div><span class="abtn hit">Add</span></div>`)}
+ ],
+ backup:[
+  {cap:'In Options, tap the Data and privacy tab.',tap:'.hit',html:apx(0,`<div class="ac"><b>Appearance</b><div class="sg"><span class="ab on">System</span><span class="ab">Light</span><span class="ab">Dark</span></div></div><div class="ac"><b>Look and feel</b><div class="ai"></div></div>`,{hit:2})},
+  {cap:'Choose a passphrase of 8 or more characters and type it twice. Write it down somewhere safe.',tap:'.hit',html:apx(2,`<div class="ac"><b>Private backup</b><p class="mu">One locked file with your entries, photos and settings.</p><div class="lb">Passphrase</div><div class="ai hit"><span class="dots d1">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</span></div><div class="lb">Type it again</div><div class="ai"><span class="dots d2">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</span></div></div>`)},
+  {cap:'Tap Save private backup.',tap:'.hit',html:apx(2,`<div class="ac"><b>Private backup</b><div class="lb">Passphrase</div><div class="ai"><span>\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</span></div><div class="lb">Type it again</div><div class="ai"><span>\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</span></div><span class="abtn hit">Save private backup</span></div>`)},
+  {cap:'Keep the file somewhere you can reach if you lose this phone, like Drive or Files. Do this about once a week.',tap:null,html:apx(2,`<div class="ac"><b>Private backup</b><p class="mu">Last backup saved just now.</p></div><div class="file"><span class="fi"></span><span><b>${BK_FILE}</b><i>Locked. Only your passphrase opens it.</i></span><span class="ck">\u2713</span></div>`)}
+ ],
+ restore:[
+  {cap:'To bring your data back, open Options, then Data and privacy. Tap Choose file under Restore.',tap:'.hit',html:apx(2,`<div class="ac"><b>Restore from a private backup</b><p class="mu">Adds the backup\u2019s days, photos and settings to what is already here.</p><span class="abtn hit">Choose file</span></div>`)},
+  {cap:'Pick your backup file. It ends in .moodvault.',tap:'.hit',html:`<div class="fpk"><div class="fph"><span>Cancel</span><b>Recents</b><span></span></div><div class="fpl"><span><i></i>Photo notes.txt</span><span class="hit"><i class="mv"></i>${BK_FILE}</span><span><i></i>Receipt.pdf</span></div></div>`},
+  {cap:'Type the passphrase you used for that file, then tap Unlock and restore.',tap:'.hit',html:apx(2,`<div class="ac"><b>Restore from a private backup</b><div class="lb">Passphrase for that file</div><div class="ai"><span class="dots d1">\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022</span></div><span class="abtn hit">Unlock and restore</span></div>`)},
+  {cap:'Your days, photos and settings are back.',tap:null,html:apx(2,`<div class="ac"><b>Restore from a private backup</b><p class="mu ok">\u2713 Restored. Your days, photos and settings are back.</p></div>`)}
+ ]
+};
+function playerHtml(id){
+  const sc=PLR[id];
+  return `<div class="plr" id="plr" data-id="${id}"><div class="ph" data-act="plr-next"><div class="stg">${sc.map((s,i)=>`<div class="sc${i?'':' on'}" data-i="${i}">${s.html}</div>`).join('')}<div class="fg" id="plrFg" style="opacity:0"></div></div></div>
+  <div class="pcap" id="plrCap" aria-live="polite"></div>
+  <div class="pdots" role="group" aria-label="Steps">${sc.map((s,i)=>`<button data-act="plr-go" data-i="${i}" aria-label="Show step ${i+1}"></button>`).join('')}</div></div>`;
+}
+let plrT=0;
+function plrShow(i){
+  const el=$('#plr');if(!el)return;
+  const sc=PLR[el.dataset.id];i=((i%sc.length)+sc.length)%sc.length;el.dataset.i=i;
+  const nodes=el.querySelectorAll('.sc');
+  nodes.forEach((n,k)=>n.classList.toggle('on',k===i));
+  el.querySelectorAll('.pdots button').forEach((n,k)=>n.classList.toggle('on',k===i));
+  $('#plrCap').textContent=(i+1)+' of '+sc.length+'. '+sc[i].cap;
+  const fg=$('#plrFg'),stg=el.querySelector('.stg');fg.classList.remove('tp');
+  const tg=sc[i].tap?nodes[i].querySelector(sc[i].tap):null;
+  if(tg){
+    const r=tg.getBoundingClientRect(),s=stg.getBoundingClientRect();
+    fg.style.opacity='1';fg.style.left=(r.left+r.width/2-s.left)+'px';fg.style.top=(r.top+r.height/2-s.top)+'px';
+    setTimeout(()=>{if($('#plrFg')===fg&&+el.dataset.i===i)fg.classList.add('tp');},800);
+  }else fg.style.opacity='0';
+}
+function plrTimer(){
+  clearInterval(plrT);
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  plrT=setInterval(()=>{const e=$('#plr');if(!e||e.offsetParent===null){if(!e)clearInterval(plrT);return;}plrShow((+e.dataset.i||0)+1);},4200);
+}
+function plrStart(){clearInterval(plrT);if(!$('#plr'))return;plrShow(0);plrTimer();}
+function a2Html(){
+  const m=ui.a2;
+  if(m==='done')return `<div class="sutop"><div class="sudots"></div><span></span></div>
+  <div class="subody"><h2>Nice. Open it from your Home Screen</h2><p class="sulead">Close Safari and tap the Solstice icon. The Home Screen copy starts fresh, so set it up there. It keeps its own saved data, separate from Safari.</p>
+  <div class="sucard"><p class="sunote" style="font-size:15px;color:var(--ink)">Already entered things in Safari? Make a private backup in this copy (Options, Data and privacy), then restore it in the Home Screen copy.</p></div></div>
+  <div class="sunav"><button class="btn" data-act="a2-back">Back</button></div>`;
+  const replay=m==='replay';
+  return `<div class="sutop"><div class="sudots"></div><span></span></div>
+  <div class="subody"><h2>Add Solstice to your Home Screen</h2>
+  <p class="sulead">Do this first, before you enter anything. The Home Screen copy keeps its own storage, so anything saved in Safari does not carry over to it.</p>
+  ${playerHtml('a2hs')}
+  <p class="sunote">This is a drawing of the steps on iOS 26. Your screen may look a little different.</p></div>
+  <div class="sunav">${replay?'<button class="btn primary" data-act="a2-close">Close</button>':'<button class="btn" data-act="a2-skip">Keep using Safari</button><button class="btn primary" data-act="a2-done">I added it</button>'}</div>`;
+}
+function openA2hs(mode){ui.a2=mode;const el=$('#setup');if(!el)return;el.hidden=false;renderSetup();}
+function a2Leave(){ui.a2=false;const el=$('#setup');if(el){el.hidden=true;el.innerHTML='';}clearInterval(plrT);if(!db.settings.welcomed){const w=$('#welcome');if(w)w.hidden=false;}}
+function bkSched(){return bkSchedule();}
+async function bkSchedule(){
+  if(!LN)return;
+  const b=db.settings.backupRem;
+  try{
+    await remSetup();
+    try{await LN.cancel({notifications:[{id:BK_ID}]});}catch(e){}
+    if(!b.on)return;
+    const perm=await LN.checkPermissions();
+    if(perm.display!=='granted')return;
+    const hm=b.time.split(':').map(Number);
+    await LN.schedule({notifications:[{id:BK_ID,title:'Solstice',body:'Time for your weekly backup. It takes about a minute.',schedule:{on:{weekday:b.day+1,hour:hm[0],minute:hm[1]},allowWhileIdle:true},channelId:BK_CH,extra:{go:'backup'}}]});
+  }catch(e){}
+}
+async function bkEnable(){
+  const b=db.settings.backupRem;
+  if(LN){
+    try{
+      let p=await LN.checkPermissions();
+      if(p.display!=='granted')p=await LN.requestPermissions();
+      if(p.display!=='granted'){b.on=false;save();renderOptions();toast('Notifications are off for this app. Turn them on in Android Settings.');return;}
+    }catch(e){b.on=false;save();renderOptions();toast('Reminders are not available here.');return;}
+  }
+  b.on=true;save();renderOptions();renderBanner();bkSchedule();
+}
+function agoText(iso){
+  if(!iso)return 'No backup yet.';
+  const d=Math.floor((Date.now()-new Date(iso).getTime())/864e5);
+  if(d<=0)return 'Last backup: today.';
+  if(d===1)return 'Last backup: yesterday.';
+  return 'Last backup: '+d+' days ago.';
+}
+function bkTop(){
+  const lb=db.settings.lastBackup;
+  return `<div class="blk" id="bkTop"><div class="lbl"><span>Backup and restore</span></div>
+    <p class="stat" id="bkStatus"><b>${esc(agoText(lb))}</b> Your entries live only on this device, so a backup is how you keep them safe.</p>
+    <div class="row"><button class="btn primary" data-act="bk-goto" data-t="backup">Back up</button><button class="btn" data-act="bk-goto" data-t="restore">Restore</button><button class="btn" data-act="bk-guide">How it works</button></div></div>`;
+}
+function guideHtml(){
+  const t=ui.guideTab==='restore'?'restore':'backup';
+  return `<div class="sutop"><div class="sudots"></div><span></span></div>
+  <div class="subody"><h2>Backing up and restoring</h2>
+  <div class="seg s2" role="group" aria-label="Guide"><button data-act="guide-tab" data-v="backup" aria-pressed="${t==='backup'}">Back up</button><button data-act="guide-tab" data-v="restore" aria-pressed="${t==='restore'}">Restore</button></div>
+  ${playerHtml(t)}
+  <p class="sunote">${t==='backup'?'Choose a passphrase you will remember. There is no way to recover a lost one. Turn on the weekly reminder in the card above so you do not forget.':'Restoring adds the backup\u2019s days, photos and settings to what is already here. You need the passphrase you chose when you saved the file.'}</p></div>
+  <div class="sunav"><button class="btn primary" data-act="guide-close">Close</button></div>`;
+}
+function guideClose(){ui.guide=false;const el=$('#setup');if(el){el.hidden=true;el.innerHTML='';}clearInterval(plrT);}
+function bkBlock(){
+  const b=db.settings.backupRem;
+  const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return `<div class="blk"><div class="lbl"><span>Weekly backup reminder</span></div>
+    <label class="opt"><input type="checkbox" id="bkOn" ${b.on?'checked':''}><span>Remind me to back up once a week</span></label>
+    ${b.on&&LN?`<div class="sub">Day</div><div class="chips" role="group" aria-label="Backup day">${DN.map((n,i)=>`<button data-act="bk-day" data-d="${i}" aria-pressed="${b.day===i}">${n}</button>`).join('')}</div>
+    <label class="stat" for="bkTime">Time</label><input type="time" id="bkTime" value="${b.time}">`:''}
+    <p class="stat">${LN?'A notification arrives once a week and opens this page. It says only \u201CTime for your weekly backup.\u201D':'This web version cannot send notifications by itself. Instead, a reminder shows at the top of the Check-in tab when it has been a week since your last backup.'}</p></div>`;
+}
+const SU_STEPS=8;
 function suTags(){const t=(db.settings.tags||[]).slice(0,3);let h=flatTiles('su-noop',t,'');let n=0;h=h.replace(/aria-pressed="false"/g,m=>(++n<=2?'aria-pressed="true"':m));return h;}
 function setupHtml(step){
+  if(ui.guide)return guideHtml();
+  if(ui.a2)return a2Html();
   const st=db.settings;let b='';
   if(step===0){
     b=`<h2>Pick your little mood friends</h2><p class="sulead">They show how your day felt. Tap the set you like. You can change it any time.</p>
@@ -1681,16 +1943,18 @@ function setupHtml(step){
     <div class="sub">Light or dark</div>
     <div class="seg s3" role="group" aria-label="Theme">${[['system','Match my phone'],['light','Light'],['dark','Dark']].map(o=>`<button data-act="su-theme" data-v="${o[0]}" aria-pressed="${st.theme===o[0]}">${o[1]}</button>`).join('')}</div></div>`;
   }else if(step===2){
-    b=`<h2>Tags and lists</h2><p class="sulead">On the Check-in tab you tap what applies to your day. Tags, activities, self-care and people all work this way.</p>
-    <div class="sucard demo" aria-hidden="true"><div class="sub">Tap what applies today</div>${suTags()}</div>
-    <div class="sucard demo" aria-hidden="true"><span class="pillmock">Edit</span><div class="sub">Ideas, tap to add</div><div class="ideas">${(IDEAS.tags||[]).slice(8,13).map(t=>`<span class="idea">+ ${esc(t)}</span>`).join('')}</div></div>
-    <p class="sunote">To add your own or remove one, go to Options, then the Check-in tab, and tap Edit on a list. Tap an idea to add it, and pick an icon for each one.</p>`;
+    b=`<h2>Tags and lists</h2><p class="sulead">On the Check-in tab you tap what applies to your day. Tags, activities, self-care and people all work this way. Here is how to add your own.</p>${playerHtml('tags')}
+    <p class="sunote">Tap Edit on a list to add or remove items. Tap an idea to add it, or type your own, and pick an icon for each one.</p>`;
   }else if(step===3){
-    b=`<h2>Adding your medications</h2><p class="sulead">You don't have to type the whole name. Start typing and pick from the list.</p>
-    <div class="sucard demo" aria-hidden="true"><div class="fakein">seroq</div><div class="medsug">${medSugHtml('seroq')}</div></div>
-    <div class="sucard demo" aria-hidden="true"><div class="sub">Common strengths, check your label</div><div class="dosechips"><span class="dose">25 mg</span><span class="dose">50 mg</span><span class="dose" aria-pressed="true">100 mg</span><span class="dose">200 mg</span></div><div class="sub">How often (optional)</div><div class="dosechips"><span class="dose">Once a day</span><span class="dose" aria-pressed="true">Twice a day</span><span class="dose">As needed</span></div></div>
-    <p class="sunote">Brand and generic names both work, so Seroquel or quetiapine finds the same one. It picks the category for you. Find it in Options, then Check-in, under Medications.</p>`;
+    b=`<h2>Adding your medications</h2><p class="sulead">You don't have to type the whole name. Start typing and pick from the list.</p>${playerHtml('meds')}
+    <p class="sunote">Brand and generic names both work, so Seroquel or quetiapine finds the same one. It picks the category for you. Check the strength against your label.</p>`;
   }else if(step===4){
+    b=`<h2>Back up your data</h2><p class="sulead">Your entries live only on this device. A private backup file lets you get them back if you lose or reset it.</p>${playerHtml('backup')}
+    <p class="sunote">It is in Options, under Data and privacy. You can also turn on a weekly backup reminder there.</p>`;
+  }else if(step===5){
+    b=`<h2>Restoring a backup</h2><p class="sulead">Moving to a new phone, or starting over? Upload your backup file and everything comes back.</p>${playerHtml('restore')}
+    <p class="sunote">You need the passphrase you chose when you saved the file. There is no way to recover a lost one.</p>`;
+  }else if(step===6){
     b=`<h2>Daily check-in</h2><p class="sulead">A check-in takes under a minute, and nothing is required.</p>
     <div class="sucard"><p class="sunote" style="font-size:15px;color:var(--ink)"><b>Mood</b> is the only thing most days need. Open any section to add more, like sleep, medications or a note. Tap Done and it folds away.</p><p class="sunote" style="font-size:15px;color:var(--ink)"><b>History</b> shows your month, and <b>Trends</b> shows patterns over time.</p></div>`;
   }else{
@@ -1702,9 +1966,9 @@ function setupHtml(step){
   <div class="subody" key="${step}">${b}</div>
   <div class="sunav">${step>0?'<button class="btn" data-act="su-back">Back</button>':''}<button class="btn primary" data-act="${last?'su-skip':'su-next'}">${last?'Start my first check-in':'Next'}</button></div>`;
 }
-function renderSetup(){const el=$('#setup');if(!el)return;el.innerHTML=setupHtml(ui.suStep||0);el.scrollTop=0;}
+function renderSetup(){const el=$('#setup');if(!el)return;el.innerHTML=setupHtml(ui.suStep||0);el.scrollTop=0;plrStart();}
 function openSetup(){ui.suStep=0;const el=$('#setup');if(!el)return;el.hidden=false;renderSetup();}
-function closeSetup(){const el=$('#setup');if(el)el.hidden=true;showTab('today');}
+function closeSetup(){const el=$('#setup');if(el){el.hidden=true;el.innerHTML='';}clearInterval(plrT);ui.a2=false;showTab('today');}
 function medEditor(title){
   const key='meds',list=db.settings.meds,lu=db.settings.listUndo,un=lu&&lu.k===key&&Array.isArray(lu.prev);
   let body;
@@ -1812,7 +2076,7 @@ function renderOptions(){
       ${hasHabitData()?'<div class="row"><button class="btn danger" data-act="habit-wipe">Delete saved Habit entries</button></div>':''}</div>
     ${st.showHabit?chipEditor('hTriggers',esc(st.habitLabel)+': what was going on','New trigger')+chipEditor('hHelped',esc(st.habitLabel)+': what helped','New item'):''}
 `:''}
-    ${T==='data'?`<div class="blk"><div class="lbl"><span>Back up</span></div>
+    ${T==='data'?`${bkTop()}${bkBlock()}<div class="blk" id="bkForm"><div class="lbl"><span>Save a private backup</span></div>
       <p class="stat">One locked file with your entries, photos and settings. It can only be opened in this app, with your passphrase. Nobody else can read it, and neither can anyone who finds the file.</p>
       <label class="stat" for="vaultPass">Passphrase (8 or more characters)</label>
       <input type="password" id="vaultPass" autocomplete="new-password" maxlength="200">
@@ -1821,7 +2085,7 @@ function renderOptions(){
       <div class="row"><button class="btn primary" data-act="vault-save">Save private backup</button></div>
       <p class="stat" id="backupStat">${lb?'Last backup saved '+new Date(lb).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.':'No backup saved yet.'}</p>
       <p class="stat" id="photoStat">Counting photos\u2026</p>
-      <div class="row"><label class="stat" for="vaultRestoreIn">Restore from a private backup</label><input type="file" id="vaultRestoreIn"></div>
+      <div class="sub" id="restoreHd">Restore from a private backup</div><div class="row"><label class="stat" for="vaultRestoreIn">Choose a backup file</label><input type="file" id="vaultRestoreIn"></div>
       <div id="vaultAsk" hidden>
         <label class="stat" for="vaultPassR">Passphrase for that file</label>
         <input type="password" id="vaultPassR" name="restore-key" autocomplete="off" maxlength="200">
@@ -1843,6 +2107,7 @@ function renderOptions(){
       <div class="row"><button class="btn danger" data-act="erase">Erase everything</button></div></div>
     <div class="blk"><div class="lbl"><span>Support</span></div><div class="callout">${HELP988}</div></div>
     <div class="blk"><p class="stat">Entries are saved only on this device. Clearing site data, uninstalling, using a private window or opening the page on another device starts with an empty log, so save a private backup now and then. This is a personal log and not medical advice.</p></div>
+    ${needA2hs()?`<div class="blk"><h3>Home Screen app</h3><p class="stat">Add Solstice to your iPhone Home Screen so it opens like an app. See it step by step.</p><button class="btn" data-act="a2-open">Show me how</button></div>`:''}
     <div class="blk"><h3>Setup tour</h3><p class="stat">Replay the quick tour of mood faces, colors, tags and medications. Nothing is changed unless you pick something.</p><button class="btn" data-act="su-open">Replay setup</button></div>
     <p class="muted" style="text-align:center;margin:6px 0 0;font-size:12.5px">Solstice v${APP_VERSION}</p>`:''}
   </div>`;
@@ -1884,7 +2149,7 @@ function exportObj(){
   const st=db.settings,phq={};
   Object.keys(db.phq).forEach(d=>{if(!db.phq[d].sample)phq[d]=db.phq[d];});
   return {app:'solstice',version:2,appVersion:APP_VERSION,exported:new Date().toISOString(),
-    settings:{meds:st.meds,tags:st.tags,symptoms:st.symptoms,hTriggers:st.hTriggers,hHelped:st.hHelped,habitLabel:st.habitLabel,showHabit:st.showHabit,habitInSummary:st.habitInSummary,habitNote:st.habitNote,careList:st.careList,actList:st.actList,pplList:st.pplList,icons:st.icons,medCats:st.medCats,sec:st.sec,moodStyle:st.moodStyle,palette:st.palette,name:st.name,anim:st.anim,msgs:st.msgs,theme:st.theme,welcomed:!!st.welcomed,reminder:st.reminder},
+    settings:{meds:st.meds,tags:st.tags,symptoms:st.symptoms,hTriggers:st.hTriggers,hHelped:st.hHelped,habitLabel:st.habitLabel,showHabit:st.showHabit,habitInSummary:st.habitInSummary,habitNote:st.habitNote,careList:st.careList,actList:st.actList,pplList:st.pplList,icons:st.icons,medCats:st.medCats,sec:st.sec,moodStyle:st.moodStyle,palette:st.palette,name:st.name,anim:st.anim,msgs:st.msgs,theme:st.theme,welcomed:!!st.welcomed,reminder:st.reminder,backupRem:st.backupRem},
     entries:(()=>{const re=realEntries(),o={};Object.keys(re).forEach(d=>{const c=Object.assign({},re[d]);delete c.photos;if(Object.keys(c).filter(k=>k!=='saved').length)o[d]=c;});return o;})(),phq:phq};
 }
 function csvCell(v){if(v==null)return '';const s=String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
@@ -1964,6 +2229,12 @@ function applyScalarSettings(ps){
   if(['system','light','dark'].indexOf(ps.theme)>=0)st.theme=ps.theme;
   if(ps.welcomed===true)st.welcomed=true;
   if(ps.sec&&typeof ps.sec==='object')Object.keys(st.sec).forEach(k=>{if(typeof ps.sec[k]==='boolean')st.sec[k]=ps.sec[k];});
+  const bq=ps.backupRem;
+  if(bq&&typeof bq==='object'&&st.backupRem){
+    if(typeof bq.on==='boolean')st.backupRem.on=bq.on;
+    if(Number.isInteger(bq.day)&&bq.day>=0&&bq.day<=6)st.backupRem.day=bq.day;
+    if(typeof bq.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(bq.time))st.backupRem.time=bq.time;
+  }
   const r=ps.reminder;
   if(r&&typeof r==='object'){
     if(typeof r.on==='boolean')st.reminder.on=r.on;
@@ -2066,7 +2337,7 @@ function unlock(){
   ui.unlocked=true;
   $('#lock').hidden=true;$('#app').hidden=false;$('#tabs').hidden=false;
   showTab(ui.tab);
-  if(!db.settings.welcomed)$('#welcome').hidden=false;
+  if(!db.settings.welcomed){if(needA2hs())openA2hs('first');else $('#welcome').hidden=false;}
 }
 async function tryUnlock(force){
   const p=db.settings.pin;if(!p){unlock();return;}
@@ -2113,6 +2384,17 @@ function act(a,b){
     case 'rem-test':remTest();break;
     case 'rem-exact':if(LN){LN.changeExactNotificationSetting().then(()=>remQueue(300)).catch(()=>{});}break;
     case 'welcome-done':{const wn=$('#welcomeName');if(wn&&wn.value.trim())db.settings.name=wn.value.trim().slice(0,24);}db.settings.welcomed=true;save();$('#welcome').hidden=true;openSetup();break;
+    case 'bk-goto':{const t=b.dataset.t==='restore'?$('#restoreHd'):$('#bkForm');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});const f=b.dataset.t==='restore'?$('#vaultRestoreIn'):$('#vaultPass');if(f)setTimeout(()=>{try{f.focus({preventScroll:true});}catch(e){}},450);}break;}
+    case 'bk-guide':ui.guide=true;ui.guideTab='backup';{const el=$('#setup');if(el){el.hidden=false;renderSetup();}}break;
+    case 'guide-tab':ui.guideTab=b.dataset.v;renderSetup();break;
+    case 'guide-close':guideClose();break;
+    case 'plr-go':plrShow(+b.dataset.i);plrTimer();break;
+    case 'plr-next':{const e=$('#plr');if(e){plrShow((+e.dataset.i||0)+1);plrTimer();}break;}
+    case 'a2-open':openA2hs('replay');break;
+    case 'a2-close':case 'a2-skip':a2Leave();break;
+    case 'a2-done':ui.a2='done';renderSetup();break;
+    case 'a2-back':ui.a2='first';renderSetup();break;
+    case 'bk-day':{const d=+b.dataset.d;db.settings.backupRem.day=d;save();$$('[data-act=bk-day]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.d===d)));bkSchedule();break;}
     case 'su-next':ui.suStep=Math.min(SU_STEPS-1,(ui.suStep||0)+1);renderSetup();break;
     case 'su-back':ui.suStep=Math.max(0,(ui.suStep||0)-1);renderSetup();break;
     case 'su-skip':closeSetup();break;
@@ -2477,7 +2759,7 @@ async function vaultSave(){
     const u=await vaultBuild(a);
     const how=await saveBin('solstice-'+today()+'.moodvault',u);
     db.settings.lastBackup=new Date().toISOString();save();
-    const bs=$('#backupStat');if(bs)bs.textContent='Last backup saved just now.';
+    const bs=$('#backupStat');if(bs)bs.textContent='Last backup saved just now.';const bt=$('#bkStatus');if(bt)bt.innerHTML='<b>Last backup: today.</b> Your entries live only on this device, so a backup is how you keep them safe.';renderBanner();
     $('#vaultPass').value='';$('#vaultPass2').value='';
     msg.textContent=how==='shared'?'Locked. Choose where to keep the file, such as Drive or Files. Remember your passphrase.':'Locked and saved in your downloads. Remember your passphrase.';
   }catch(e){
@@ -2551,6 +2833,13 @@ document.addEventListener('change',ev=>{
   if(t.id==='remOn'){
     if(t.checked)remEnable();
     else{db.settings.reminder.on=false;save();renderOptions();remQueue(100);}
+  }
+  else if(t.id==='bkOn'){
+    if(t.checked)bkEnable();
+    else{db.settings.backupRem.on=false;save();renderOptions();renderBanner();bkSchedule();}
+  }
+  else if(t.id==='bkTime'){
+    if(/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value)){db.settings.backupRem.time=t.value;save();bkSchedule();}
   }
   else if(t.id==='remTime'){
     if(/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value)){db.settings.reminder.time=t.value;save();remQueue(300);}
