@@ -315,6 +315,10 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 .icgrid button[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
 .icgrid svg{width:22px;height:22px;color:var(--tc,var(--accent));stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chips.ro{margin-bottom:4px}
+.usu{display:flex;align-items:center;gap:6px;margin:2px 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.usu::-webkit-scrollbar{display:none}
+.usu .usul{flex:0 0 auto;font:600 11px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.usu button{flex:0 0 auto;min-height:32px;padding:3px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
 .s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .offer{background:var(--surface);border:1px solid var(--accent);border-radius:22px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
 .offer-t{font:600 16px var(--font-display)}
@@ -625,7 +629,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.6.2';
+const APP_VERSION='1.6.3';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
@@ -1253,13 +1257,24 @@ function iconKey(n){return customIcon(n)||autoIcon(n);}
 function iconSvg(k,cls){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"'+(cls?' class="'+cls+'"':'')+'>'+ICONS_BY[k].p+'</svg>';}
 function tileHtml(tab,t){const k=iconKey(t);return `<button type="button" class="tile" data-act="${tab}" data-t="${esc(t)}" aria-pressed="false" title="${esc(t)}" style="--tc:${CATHUE[ICONS_BY[k].c]}">${iconSvg(k)}<span>${esc(t)}</span></button>`;}
 function addLink(key){return `<div class="addrow"><button type="button" class="btn small addin" data-act="go" data-to="options" data-opt="checkin" data-focus="div.blk[data-list=${key}]" data-edit="${key}">+ Add</button></div>`;}
+/* usual picks: things you chose on at least 3 of the 14 days before the day you are viewing */
+const USU_FIELD={act:'acts',care:'care',ppl:'ppl',sym:'sym'};
+function usuals(tab,list){
+  if(list.length<8)return [];
+  const f=USU_FIELD[tab];if(!f)return [];
+  const end=curDay(),c={};
+  for(let i=1;i<=14;i++){const e=db.entries[addDays(end,-i)];if(!e||e.sample||!Array.isArray(e[f]))continue;e[f].forEach(t=>{c[t]=(c[t]||0)+1;});}
+  return Object.keys(c).filter(t=>c[t]>=3&&list.indexOf(t)>=0).sort((a,b)=>c[b]-c[a]||a.localeCompare(b)).slice(0,6);
+}
+function usualRow(tab,us){return `<div class="usu" role="group" aria-label="Your usual picks"><span class="usul">Usual</span>${us.map(t=>`<button type="button" data-act="${tab}" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>`;}
 function tileGroups(tab,list){
   if(!list.length)return '<p class="muted">Nothing listed. Add some in Options.</p>';
-  const g={};list.forEach(t=>{const c=CATGRP[ICONS_BY[iconKey(t)].c];(g[c]=g[c]||[]).push(t);});
+  const us=usuals(tab,list);
+  const g={};list.forEach(t=>{if(us.indexOf(t)>=0)return;const c=CATGRP[ICONS_BY[iconKey(t)].c];(g[c]=g[c]||[]).push(t);});
   const first=TABORD[tab]||[];
   const ord=first.concat(Object.keys(GRPNAME).filter(c=>first.indexOf(c)<0));
   const nm=c=>tab==='care'&&GRPCARE[c]||GRPNAME[c];
-  return ord.filter(c=>g[c]).map(c=>`<div class="cat2">${nm(c)}</div><div class="srow${g[c].length>7?' two':''}" role="group" aria-label="${nm(c)}">${g[c].map(t=>tileHtml(tab,t)).join('')}</div>`).join('');
+  return (us.length?usualRow(tab,us):'')+ord.filter(c=>g[c]).map(c=>`<div class="cat2">${nm(c)}</div><div class="srow${g[c].length>7?' two':''}" role="group" aria-label="${nm(c)}">${g[c].map(t=>tileHtml(tab,t)).join('')}</div>`).join('');
 }
 function tabsBlock(sec){
   const T=[];
@@ -1310,6 +1325,8 @@ function medsHtml(meds){
 }
 function flatTiles(act,list,empty){
   if(!list.length)return '<p class="muted">'+empty+'</p>';
+  const us=usuals(act,list);
+  if(us.length){const rest=list.filter(t=>us.indexOf(t)<0);return usualRow(act,us)+(rest.length?`<div class="srow${rest.length>7?' two':''}" role="group">${rest.map(t=>tileHtml(act,t)).join('')}</div>`:'');}
   return `<div class="srow${list.length>7?' two':''}" role="group">${list.map(t=>tileHtml(act,t)).join('')}</div>`;
 }
 function chipRow(act,arr){
