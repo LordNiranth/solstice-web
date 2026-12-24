@@ -624,7 +624,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.6.1';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
@@ -1077,7 +1077,7 @@ function confirmTap(b,fn){
 /* update check: reads one small public file with the newest version number */
 const UPD_URL='https://lordniranth.github.io/solstice-web/version.json';
 const UPD_KEY='solstice.upd';
-const upd={auto:!NATIVE,last:0,found:null,later:'',status:'',busy:false};
+const upd={auto:true,last:0,found:null,later:'',status:'',busy:false};
 try{const u=JSON.parse(localStorage.getItem(UPD_KEY)||'{}');if(typeof u.auto==='boolean')upd.auto=u.auto;if(typeof u.later==='string')upd.later=u.later;if(+u.last>0)upd.last=+u.last;}catch(e){}
 function updSave(){try{localStorage.setItem(UPD_KEY,JSON.stringify({auto:upd.auto,last:upd.last,later:upd.later}));}catch(e){}}
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1;}return 0;}
@@ -1112,7 +1112,7 @@ function updBanner(){
 function updBlock(){
   return `<div class="blk"><h3>Updates</h3><p class="stat" id="updStat">${updText()}</p>
     <label class="opt"><input type="checkbox" id="updAuto" ${upd.auto?'checked':''}><span>Look for a new version when I open Solstice</span></label>
-    <p class="stat">${NATIVE?'Solstice works fully offline. A check is the only time it goes online. It reads a small public file with the newest version number and sends nothing about you.':'A check reads a small public file with the newest version number and sends nothing about you.'}</p>
+    <p class="stat">${NATIVE?'Solstice works fully offline. Checking for updates is the only time it goes online. You can switch it off here. It reads a small public file with the newest version number and sends nothing about you.':'A check reads a small public file with the newest version number and sends nothing about you.'}</p>
     <div class="row"><button class="btn" data-act="upd-check">Check for updates</button></div></div>`;
 }
 
