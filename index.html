@@ -563,6 +563,8 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 .fpl span+span{border-top:1px solid #ECECF0}
 .fpl i{flex:0 0 18px;height:22px;border-radius:4px;background:#D8D8DE}.fpl i.mv{background:#F6DFD0;border:1px solid #B8582F}
 @media (prefers-reduced-motion:reduce){.plr .fg.tp,.plr .fg.tp::after,.plr .sc.on .hit,.plr .trk.nudge,.plr .phint.show .harr.r{animation:none}.plr .sc{transition:none}}
+.addrow{margin-top:8px;display:flex}
+.addin{opacity:.9}
 </style></head><body>
 
 <div class="wrap" id="app">
@@ -622,7 +624,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.5.0';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
@@ -633,11 +635,11 @@ const TABS=['today','history','trends','options'];
 const OLD_CARE=['Drank enough water','Ate regular meals','Went outside','Moved my body','Showered','Took a break','Talked to someone','Did something I enjoy'];
 const DEFAULT_CARE=['Drank enough water','Ate regular meals','Took my medication','Showered','Brushed teeth','Got dressed','Made my bed','Went outside','Moved my body','Stretched','Took deep breaths','Took a break','Talked to someone','Did something I enjoy','Wrote in my journal','Was kind to myself','Tidied up','Went to bed on time'];
 const OLD_ACTS=['Work','Study','Cleaning','Cooking','Reading','Gaming','Creative','Errands','Rest','Nature','Music','Appointment'];
-const DEFAULT_ACTS=['Work','Study','Exercise','Walk','Cleaning','Cooking','Laundry','Reading','Gaming','Creative','Writing','Music','Movies or TV','Errands','Nature','Gardening','Rest','Meditation','Appointment','Hobby'];
+const DEFAULT_ACTS=['Work','Study','Exercise','Walk','Cleaning','Cooking','Laundry','Reading','Gaming','Creative','Writing','Music','Movies or TV','Errands','Nature','Gardening','Rest','Meditation','Appointment','Hobby','Social'];
 const OLD_PPL=['Family','Friends','Partner','Coworkers','Alone'];
 const DEFAULT_PPL=['Family','Partner','Friends','Kids','Pets','Coworkers','Neighbors','Support group','Alone'];
 /* ideas for tag-style lists (filled in below once their defaults exist) */
-var IDEAS={careList:DEFAULT_CARE.concat(['Took a bath','Called someone','Had a snack','Listened to music','Got some sunlight','Asked for help']),actList:DEFAULT_ACTS.concat(['Cycling','Swimming','Yoga','Baking','Sports','Board games','Shopping','Hiking']),pplList:DEFAULT_PPL.concat(['Parents','Classmates','Roommates','Grandparents']),tags:DEFAULT_TAGS.concat(['Busy day','Quiet day','Conflict','Travel','Headache','Sick','Deadline','Celebration'])};
+var IDEAS={careList:DEFAULT_CARE.concat(['Took a bath','Called someone','Had a snack','Listened to music','Got some sunlight','Asked for help']),actList:DEFAULT_ACTS.concat(['Cycling','Swimming','Yoga','Baking','Sports','Board games','Shopping','Hiking','Alcohol','Caffeine','Routine off','Busy day','Quiet day','Travel','Deadline','Celebration','Conflict']),pplList:DEFAULT_PPL.concat(['Parents','Classmates','Roommates','Grandparents']),tags:DEFAULT_TAGS.concat(['Busy day','Quiet day','Conflict','Travel','Headache','Sick','Deadline','Celebration'])};
 const SQ=['Poor','Fair','Good','Great'];
 const SECS=[['care','Self-care checklist'],['acts','Activities and people'],['good','One good thing'],['sleepx','Sleep details'],['photos','Photos']];
 const MAXPH=4;
@@ -662,10 +664,10 @@ const PALETTES={
     dark:{'--bg':'#1C1215','--surface':'#281A1F','--ink':'#F5E8EB','--muted':'#BFA2AA','--line':'#45313A','--soft':'#33232A','--accent':'#F09CB6','--on-accent':'#43101F','--glow':'#3B2029','--accent-soft':'#46242F'}}
 };
 const LISTKEYS=['symptoms','hTriggers','hHelped','careList','actList','pplList'];
-const DEFAULT_SYMPTOMS=['Low mood','Loss of interest','Hopelessness','Guilt','Trouble concentrating','Appetite change','Slowed down','Tired','Trouble sleeping','Withdrawn'];
+const DEFAULT_SYMPTOMS=['Low mood','Loss of interest','Hopelessness','Guilt','Trouble concentrating','Appetite change','Slowed down','Tired','Trouble sleeping','Withdrawn','Stress','Racing thoughts','Irritable'];
 const DEFAULT_TRIG=['Boredom','Stress','Loneliness','Late at night','Alone','Low mood','High energy','Tired','Social media','After an argument'];
 const DEFAULT_HELP=['Exercise','Called or texted someone','Left the room','Took a walk','Took a shower','Waited it out','Blocker on','Went to sleep'];
-IDEAS.symptoms=DEFAULT_SYMPTOMS.concat(['Anxious','Racing thoughts','Irritable','Restless','Crying spells','Aches and pains']);IDEAS.hTriggers=DEFAULT_TRIG.concat(['Pain','Money worries','Conflict']);IDEAS.hHelped=DEFAULT_HELP.concat(['Listened to music','Breathing','Journaling']);
+IDEAS.symptoms=DEFAULT_SYMPTOMS.concat(['Anxious','Restless','Crying spells','Aches and pains','Headache','Sick']);IDEAS.hTriggers=DEFAULT_TRIG.concat(['Pain','Money worries','Conflict']);IDEAS.hHelped=DEFAULT_HELP.concat(['Listened to music','Breathing','Journaling']);
 const DEP=['None','Mild','Moderate','Marked','Severe'];
 const OUTS=[['clear','Clear day'],['held','Urge, held'],['slip','Slip'],['relapse','Relapse']];
 const URGE=['None','Mild','Moderate','Strong'];
@@ -673,7 +675,23 @@ const TIMES=['Morning','Afternoon','Evening','Late night'];
 const PHQ_Q=['Little interest or pleasure in doing things','Feeling down, depressed, or hopeless','Trouble falling or staying asleep, or sleeping too much','Feeling tired or having little energy','Poor appetite or overeating','Feeling bad about yourself, or that you are a failure or have let yourself or your family down','Trouble concentrating on things, such as reading or watching television','Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual','Thoughts that you would be better off dead, or of hurting yourself in some way'];
 const PHQ_A=['Not at all','Several days','More than half the days','Nearly every day'];
 const HELP988='<b>If you are thinking about hurting yourself or feel unsafe,</b> you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline, US) at any time, or chat at <a href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a>. If you are in immediate danger, call 911.';
-function freshDb(){return {entries:{},phq:{},settings:{meds:[],tags:DEFAULT_TAGS.slice(),symptoms:DEFAULT_SYMPTOMS.slice(),hTriggers:DEFAULT_TRIG.slice(),hHelped:DEFAULT_HELP.slice(),habitLabel:'Habit',showHabit:false,habitOffer:{state:'pending',next:''},theme:'system',reminder:{on:false,time:'21:00',days:[0,1,2,3,4,5,6]},backupRem:{on:false,day:0,time:'18:00'},habitInSummary:false,habitNote:'',pin:null,lastBackup:null,welcomed:false,careList:DEFAULT_CARE.slice(),actList:DEFAULT_ACTS.slice(),pplList:DEFAULT_PPL.slice(),icons:{},medCats:{},sec:{care:true,acts:true,good:true,sleepx:true,photos:true},moodStyle:'sunmoon',palette:'terracotta',name:'',anim:true,msgs:true}};}
+/* Tags are retired: each old tag moves to the list it fits. Defaults with no fitting list stay in the ideas library. Custom tags go to Activities so nothing is lost. */
+const TAG_SYM=['racing thoughts','irritable','stress'],TAG_ACT=['social','exercise'];
+function migrateTags(){
+  const st=db.settings;if(!Array.isArray(st.tags)||!st.tags.length)return false;
+  const has=(arr,t)=>arr.some(x=>String(x).toLowerCase()===t.toLowerCase());
+  const defs=DEFAULT_TAGS.map(x=>x.toLowerCase());
+  st.tags.forEach(t=>{
+    if(typeof t!=='string'||!t.trim())return;
+    const low=t.trim().toLowerCase();let dest=null;
+    if(TAG_SYM.indexOf(low)>=0)dest='symptoms';
+    else if(TAG_ACT.indexOf(low)>=0)dest='actList';
+    else if(defs.indexOf(low)<0)dest='actList';
+    if(dest){const l=st[dest];if(Array.isArray(l)&&!has(l,t.trim())&&l.length<200)l.push(t.trim().slice(0,40));}
+  });
+  st.tags=[];return true;
+}
+function freshDb(){return {entries:{},phq:{},settings:{meds:[],tags:[],symptoms:DEFAULT_SYMPTOMS.slice(),hTriggers:DEFAULT_TRIG.slice(),hHelped:DEFAULT_HELP.slice(),habitLabel:'Habit',showHabit:false,habitOffer:{state:'pending',next:''},theme:'system',reminder:{on:false,time:'21:00',days:[0,1,2,3,4,5,6]},backupRem:{on:false,day:0,time:'18:00'},habitInSummary:false,habitNote:'',pin:null,lastBackup:null,welcomed:false,careList:DEFAULT_CARE.slice(),actList:DEFAULT_ACTS.slice(),pplList:DEFAULT_PPL.slice(),icons:{},medCats:{},sec:{care:true,acts:true,good:true,sleepx:true,photos:true},moodStyle:'sunmoon',palette:'terracotta',name:'',anim:true,msgs:true}};}
 let db=freshDb();
 let storageOK=true;
 const ui={hday:null,v:null,phqOpen:false,phqDraft:[],tab:'today',day:null,month:'',range:30,pinForm:false,unlocked:false,bannerOff:false,renderedDay:'',exportKind:'',hiddenAt:0,closed:{},closedDay:'',optTab:'look',edit:null,draft:[]};
@@ -1190,6 +1208,7 @@ function autoIcon(n){const l=String(n).toLowerCase();for(let i=0;i<ICONS.length;
 function iconKey(n){return customIcon(n)||autoIcon(n);}
 function iconSvg(k,cls){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"'+(cls?' class="'+cls+'"':'')+'>'+ICONS_BY[k].p+'</svg>';}
 function tileHtml(tab,t){const k=iconKey(t);return `<button type="button" class="tile" data-act="${tab}" data-t="${esc(t)}" aria-pressed="false" title="${esc(t)}" style="--tc:${CATHUE[ICONS_BY[k].c]}">${iconSvg(k)}<span>${esc(t)}</span></button>`;}
+function addLink(key){return `<div class="addrow"><button type="button" class="btn small addin" data-act="go" data-to="options" data-opt="checkin" data-focus="div.blk[data-list=${key}]" data-edit="${key}">+ Add</button></div>`;}
 function tileGroups(tab,list){
   if(!list.length)return '<p class="muted">Nothing listed. Add some in Options.</p>';
   const g={};list.forEach(t=>{const c=CATGRP[ICONS_BY[iconKey(t)].c];(g[c]=g[c]||[]).push(t);});
@@ -1206,7 +1225,7 @@ function tabsBlock(sec){
   if(!T.some(t=>t[0]===ui.sub))ui.sub=T[0][0];
   const title=sec.acts&&sec.care?'Activities and self-care':sec.acts?'Activities':'Self-care';
   const tabs=`<div class="tabs2" role="tablist" aria-label="${title}${sec.acts?' and people':''}">${T.map(t=>`<button type="button" role="tab" class="tab2" data-act="subtab" data-tab="${t[0]}" aria-selected="${t[0]===ui.sub}">${t[1]}<b class="tn" data-tn="${t[0]}"></b></button>`).join('')}<span class="tdone" id="tdone" role="status"></span></div>`;
-  const panels=T.map(t=>`<div class="tpanel" role="tabpanel" data-tp="${t[0]}"${t[0]===ui.sub?'':' hidden'}>${tileGroups(t[0],db.settings[t[2]])}</div>`).join('');
+  const panels=T.map(t=>`<div class="tpanel" role="tabpanel" data-tp="${t[0]}"${t[0]===ui.sub?'':' hidden'}>${tileGroups(t[0],db.settings[t[2]])}${addLink(t[2])}</div>`).join('');
   return `<div class="blk" data-k="acts"><div class="lbl"><span>${title}</span></div>${tabs}${panels}</div>`;
 }
 
@@ -1410,8 +1429,8 @@ function renderLog(){
         <div class="sub">Urge strength</div>
         <div class="seg s4" role="group" aria-label="Urge strength">${URGE.map((l,i)=>`<button data-act="h-urge" data-v="${i}" aria-pressed="false">${l}</button>`).join('')}</div>
         <div class="sub">When</div>${chipRow('h-time',TIMES)}
-        <div class="sub">What was going on</div>${flatTiles('h-trig',db.settings.hTriggers,'Nothing listed. Add some in Options.')}
-        <div class="sub">What helped</div>${flatTiles('h-help',db.settings.hHelped,'Nothing listed. Add some in Options.')}
+        <div class="sub">What was going on</div>${flatTiles('h-trig',db.settings.hTriggers,'Nothing listed. Add some in Options.')}${addLink('hTriggers')}
+        <div class="sub">What helped</div>${flatTiles('h-help',db.settings.hHelped,'Nothing listed. Add some in Options.')}${addLink('hHelped')}
       </div>
       <div class="callout" id="habitMsg" hidden></div>
       <div class="stat" id="runLine"></div></div>`:'';
@@ -1432,7 +1451,7 @@ function renderLog(){
       <p class="moodmsg" id="moodMsg" hidden></p></div>
     <div class="blk" data-k="dep"><div class="lbl"><span>Depression</span><span class="hint" id="depHint"></span></div>
       ${levelTiles('dep',DEP,LVCOL5D,'Depression level')}
-      <div class="sub">Symptoms today</div>${flatTiles('sym',db.settings.symptoms,'Nothing listed. Add some in Options.')}
+      <div class="sub">Symptoms today</div>${flatTiles('sym',db.settings.symptoms,'Nothing listed. Add some in Options.')}${addLink('symptoms')}
       <div class="callout" id="helpNote" hidden>${HELP988}</div></div>
     <div class="blk" data-k="energy"><div class="lbl"><span>Energy</span></div>
       ${levelTiles('energy',ENERGY,LVCOL5,'Energy')}</div>
@@ -1445,7 +1464,6 @@ function renderLog(){
     <div class="blk" data-k="meds"><div class="lbl"><span>Medication</span></div>${medHtml}</div>
     ${actBlk}
     ${habitBlk}
-    <div class="blk" data-k="tags"><div class="lbl"><span>Tags</span></div>${tagHtml}</div>
     ${goodBlk}
     <div class="blk" data-k="note"><div class="lbl"><span>Note</span></div>
       <textarea id="noteIn" rows="3" placeholder="Anything that stood out"></textarea></div>
@@ -1796,6 +1814,9 @@ function isIOS(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(
 function isStandalone(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}}
 function needA2hs(){return !NATIVE&&isIOS()&&!isStandalone();}
 /* one small app screen: tab index 0..2 on the Options page */
+function ckx(inner){
+  return `<div class="ap"><div class="aph"><i>CHECK-IN</i><b>How is today?</b></div>${inner}<div class="anv"><span class="on">Check-in</span><span>History</span><span>Trends</span><span>Options</span></div></div>`;
+}
 function apx(tab,inner,extra){
   const T=['Look and feel','Check-in','Data and privacy'];
   return `<div class="ap"><div class="aph"><i>OPTIONS</i><b>Make it yours</b></div>
@@ -1812,10 +1833,9 @@ const PLR={
   {cap:'Solstice is now on your Home Screen. Open it from there from now on.',tap:'.hit',html:`<div class="hsc"><div class="hsg"><u></u><u></u><u></u><u></u><u></u><u></u><span class="sol hit"><img src="${TOUCH_ICON}" width="40" height="40" alt=""></span><u></u><u></u><u></u><u></u><u></u></div></div>`}
  ],
  tags:[
-  {cap:'Open Options, then tap the Check-in tab.',tap:'.hit',html:apx(0,`<div class="ac"><b>Appearance</b><div class="sg"><span class="ab on">System</span><span class="ab">Light</span><span class="ab">Dark</span></div></div><div class="ac"><b>Look and feel</b><div class="ai"></div></div>`,{hit:1})},
-  {cap:'Find Tags and tap Edit.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Tags</b><span class="pill hit">Edit</span></div><div class="tl"><span class="mt">Stress</span><span class="mt">Exercise</span><span class="mt">Caffeine</span><span class="mt">Social</span></div></div>`)},
-  {cap:'Tap an idea to add it. Or type your own.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Tags</b><span class="pill on">Editing</span></div><div class="tl"><span class="mt">Stress</span><span class="mt">Exercise</span><span class="mt">Caffeine</span></div><div class="sub">Ideas, tap to add</div><div class="ch"><span class="chip hit">+ Busy day</span><span class="chip">+ Quiet day</span><span class="chip">+ Travel</span></div></div>`)},
-  {cap:'It joins the list. Tap Save changes when you are done.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Tags</b><span class="pill on">Editing</span></div><div class="tl"><span class="mt">Stress</span><span class="mt">Exercise</span><span class="mt">Caffeine</span><span class="mt new">Busy day</span></div><div class="ch"><span class="chip">+ Quiet day</span><span class="chip">+ Travel</span></div><span class="abtn hit">Save changes</span></div>`)}
+  {cap:'Every section on the Check-in page has a + Add button. Tap it to add your own.',tap:'.hit',html:ckx(`<div class="ac"><b>Activities</b><div class="tl"><span class="mt">Work</span><span class="mt">Walk</span><span class="mt">Reading</span><span class="mt">Social</span></div><span class="pill hit" style="align-self:flex-start">+ Add</span></div><div class="ac"><b>Symptoms today</b><div class="tl"><span class="mt">Tired</span><span class="mt">Stress</span><span class="mt">Irritable</span></div></div>`)},
+  {cap:'It opens that list for editing. Tap an idea to add it, or type your own.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Activities</b><span class="pill on">Editing</span></div><div class="tl"><span class="mt">Work</span><span class="mt">Walk</span><span class="mt">Reading</span></div><div class="sub">Ideas, tap to add</div><div class="ch"><span class="chip">+ Caffeine</span><span class="chip hit">+ Travel</span><span class="chip">+ Busy day</span></div></div>`)},
+  {cap:'It joins the list. Tap Save changes when you are done.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Activities</b><span class="pill on">Editing</span></div><div class="tl"><span class="mt">Work</span><span class="mt">Walk</span><span class="mt">Reading</span><span class="mt new">Travel</span></div><span class="abtn hit">Save changes</span></div>`)}
  ],
  meds:[
   {cap:'In Options, open the Check-in tab and find Medications. Tap Edit.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill hit">Edit</span></div><p class="mu">No medications added yet.</p></div>`)},
@@ -1989,8 +2009,8 @@ function setupHtml(step){
     <div class="sub">Light or dark</div>
     <div class="seg s3" role="group" aria-label="Theme">${[['system','Match my phone'],['light','Light'],['dark','Dark']].map(o=>`<button data-act="su-theme" data-v="${o[0]}" aria-pressed="${st.theme===o[0]}">${o[1]}</button>`).join('')}</div></div>`;
   }else if(step===2){
-    b=`<h2>Tags and lists</h2><p class="sulead">On the Check-in tab you tap what applies to your day. Tags, activities, self-care and people all work this way. Here is how to add your own.</p>${playerHtml('tags')}
-    <p class="sunote">Tap Edit on a list to add or remove items. Tap an idea to add it, or type your own, and pick an icon for each one.</p>`;
+    b=`<h2>Your lists</h2><p class="sulead">On the Check-in tab you tap what applies to your day. Activities, self-care, people and symptoms all work this way. Here is how to add your own.</p>${playerHtml('tags')}
+    <p class="sunote">There is a + Add button under each list. You can also edit any list from Options, under the Check-in tab. Pick an icon for each item if you like.</p>`;
   }else if(step===3){
     b=`<h2>Adding your medications</h2><p class="sulead">You don't have to type the whole name. Start typing and pick from the list.</p>${playerHtml('meds')}
     <p class="sunote">Brand and generic names both work, so Seroquel or quetiapine finds the same one. It picks the category for you. Check the strength against your label. Save changes adds the medication, so there is no separate Add step.</p>`;
@@ -2123,8 +2143,7 @@ function renderOptions(){
       <p class="stat">Turning a section off only hides it. Anything you saved stays.</p></div>
     ${LN?reminderBlock():''}
     ${chipEditor('meds','Medications','')}
-    ${chipEditor('tags','Tags','New tag')}
-    ${chipEditor('symptoms','Depression symptoms','New symptom')}
+    ${chipEditor('symptoms','Symptoms','New symptom')}
     ${st.sec.care?chipEditor('careList','Self-care list','New self-care item'):''}${st.sec.acts?chipEditor('actList','Activities','New activity')+chipEditor('pplList','People','New person or group'):''}
     <div class="blk"><div class="lbl"><span>Habit section</span></div>
       <label class="opt"><input type="checkbox" id="optShowHabit" ${st.showHabit?'checked':''}><span>Use the ${esc(st.habitLabel)} section</span></label>
@@ -2340,6 +2359,7 @@ function importText(text,mode){
     });
     if(mode==='replace')db.phq=np;else Object.keys(np).forEach(d=>{db.phq[d]=np[d];});
   }else if(mode==='replace')db.phq={};
+  migrateTags();
   applyTheme();save();
   reindexPhotos();
   return (mode==='replace'?'Replaced with ':'Merged ')+n+' day'+(n===1?'':'s')+'.';
@@ -3053,6 +3073,7 @@ function runIntro(){
 
 /* start */
 load();
+if(migrateTags())save();
 applyTheme();
 if(LN){remSetup();remQueue(800);}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyPalette();nativeBars();});}catch(e){}
