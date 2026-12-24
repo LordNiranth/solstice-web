@@ -453,10 +453,21 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 /* animated how-to player */
 .plr{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
-.plr .ph{position:relative;width:min(236px,64vw);aspect-ratio:236/456;border-radius:36px;background:#17120F;padding:7px;box-shadow:0 12px 32px rgba(60,30,10,.30);cursor:pointer}
+.plr .ph{position:relative;width:min(236px,64vw);aspect-ratio:236/456;border-radius:36px;background:#17120F;padding:7px;box-shadow:0 12px 32px rgba(60,30,10,.30);cursor:grab}
 .plr .stg{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#1c1c1e;font:500 10.5px/1.25 -apple-system,system-ui,"SF Pro Text",Roboto,sans-serif}
-.plr .sc{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
-.plr .sc.on{opacity:1}
+.plr .ph{touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:3px}
+.plr .trk{position:absolute;inset:0}
+.plr .sc{position:absolute;inset:0;transition:transform .42s cubic-bezier(.3,.7,.2,1);pointer-events:none;transform:translateX(100%)}
+.plr .sc.before{transform:translateX(-100%)}
+.plr .sc.after{transform:translateX(100%)}
+.plr .sc.on{transform:none}
+.plr .trk.nudge{animation:trknudge 1.2s ease}
+@keyframes trknudge{0%,100%{transform:translateX(0)}22%{transform:translateX(-22px)}44%{transform:translateX(0)}66%{transform:translateX(-14px)}}
+.plr .phint{font-size:13.5px;color:var(--accent);font-weight:600;opacity:0;transition:opacity .4s;min-height:1.4em;display:flex;gap:8px;align-items:center}
+.plr .phint.show{opacity:1}
+.plr .phint .harr{font-size:18px;line-height:1;opacity:.55}
+.plr .phint.show .harr.r{animation:harrnudge 1.2s ease infinite}
+@keyframes harrnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .plr .fg{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(30,30,30,.30);border:2px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.35);transition:left .7s ease,top .7s ease,opacity .3s;z-index:9;pointer-events:none}
 .plr .fg::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #E0662F;opacity:0}
 .plr .fg.tp{animation:fgtap .5s ease}
@@ -551,7 +562,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 .fpl span{display:flex;align-items:center;gap:8px;padding:11px 10px;font-size:9.5px;word-break:break-all}
 .fpl span+span{border-top:1px solid #ECECF0}
 .fpl i{flex:0 0 18px;height:22px;border-radius:4px;background:#D8D8DE}.fpl i.mv{background:#F6DFD0;border:1px solid #B8582F}
-@media (prefers-reduced-motion:reduce){.plr .fg.tp,.plr .fg.tp::after,.plr .sc.on .hit{animation:none}}
+@media (prefers-reduced-motion:reduce){.plr .fg.tp,.plr .fg.tp::after,.plr .sc.on .hit,.plr .trk.nudge,.plr .phint.show .harr.r{animation:none}.plr .sc{transition:none}}
 </style></head><body>
 
 <div class="wrap" id="app">
@@ -611,8 +622,9 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
+const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
 const ENERGY=['Very low','Low','Okay','High','Very high'];
 const SEV=['None','Mild','Moderate','Severe'];
@@ -1774,7 +1786,7 @@ function medSearch(q){
 function medPickName(i,k){const m=MEDDB[i];const brand=k>0?m[2][k-1]:(m[2][0]||'');return brand?(m[1]+' ('+brand+')'):m[1];}
 function medSugHtml(q){
   const r=medSearch(q);
-  if(!r.length)return medNorm(q).length>=3?'<p class="stat">No match. You can just type your own name and press Add.</p>':'';
+  if(!r.length)return medNorm(q).length>=3?'<p class="stat">No match. You can just type your own name and press Save changes.</p>':'';
   return r.map(x=>{const m=MEDDB[x.i],c=medCatInfo(m[0]);
     return `<button type="button" class="msug" data-act="med-pick" data-i="${x.i}" data-k="${x.k}" style="--tc:${c[3]}">${iconSvg(c[2])}<span class="mst"><b>${esc(m[1])}</b>${m[2].length?`<span class="msb">${esc(m[2].slice(0,3).join(', '))}</span>`:''}</span><span class="msc">${esc(c[1])}</span></button>`;}).join('');
 }
@@ -1807,10 +1819,11 @@ const PLR={
  ],
  meds:[
   {cap:'In Options, open the Check-in tab and find Medications. Tap Edit.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill hit">Edit</span></div><p class="mu">No medications added yet.</p></div>`)},
-  {cap:'Start typing a name. Brand or generic both work. Tap the one you want.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span class="typ">sero</span></div><div class="sug"><span><b>Paroxetine</b><i>Paxil, Pexeva</i></span><span class="hit"><b>Quetiapine</b><i>Seroquel, Seroquel XR</i></span></div></div>`)},
+  {cap:'Start typing a name. Brand or generic both work. The list appears right under the box. Tap the one you want.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span class="typ">sero</span></div><div class="sug"><span><b>Paroxetine</b><i>Paxil, Pexeva</i></span><span class="hit"><b>Quetiapine</b><i>Seroquel, Seroquel XR</i></span></div></div>`)},
   {cap:'Tap a common strength. Check it against your label.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel)</span></div><div class="sub">Common strengths</div><div class="ch"><span class="chip">25 mg</span><span class="chip">50 mg</span><span class="chip hit">100 mg</span><span class="chip">200 mg</span></div></div>`)},
-  {cap:'Optional: tap how often you take it.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel) 100 mg</span></div><div class="sub">How often</div><div class="ch"><span class="chip">Once a day</span><span class="chip hit">Twice a day</span><span class="chip">As needed</span></div></div>`)},
-  {cap:'Tap Add. It now shows up in your daily check-in.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel) 100 mg \u00B7 twice daily</span></div><span class="abtn hit">Add</span></div>`)}
+  {cap:'Optional: choose Immediate release or Extended release. Picking an XR brand sets this for you.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine (Seroquel) 100 mg</span></div><div class="sub">Release type</div><div class="ch"><span class="chip">Immediate release</span><span class="chip hit">Extended release</span></div></div>`)},
+  {cap:'Optional: tap how often you take it.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine 100 mg \u00B7 extended release</span></div><div class="sub">How often</div><div class="ch"><span class="chip">Once a day</span><span class="chip hit">Twice a day</span><span class="chip">As needed</span></div></div>`)},
+  {cap:'Tap Save changes. That adds it and saves the list in one step.',tap:'.hit',html:apx(1,`<div class="ac"><div class="al"><b>Medications</b><span class="pill on">Editing</span></div><div class="ai"><span>Quetiapine 100 mg \u00B7 ER \u00B7 twice daily</span></div><span class="abtn hit">Save changes</span></div>`)}
  ],
  backup:[
   {cap:'In Options, tap the Data and privacy tab.',tap:'.hit',html:apx(0,`<div class="ac"><b>Appearance</b><div class="sg"><span class="ab on">System</span><span class="ab">Light</span><span class="ab">Dark</span></div></div><div class="ac"><b>Look and feel</b><div class="ai"></div></div>`,{hit:2})},
@@ -1827,32 +1840,65 @@ const PLR={
 };
 function playerHtml(id){
   const sc=PLR[id];
-  return `<div class="plr" id="plr" data-id="${id}"><div class="ph" data-act="plr-next"><div class="stg">${sc.map((s,i)=>`<div class="sc${i?'':' on'}" data-i="${i}">${s.html}</div>`).join('')}<div class="fg" id="plrFg" style="opacity:0"></div></div></div>
+  return `<div class="plr" id="plr" data-id="${id}"><div class="ph" tabindex="0" role="group" aria-label="Walkthrough. Swipe left or right, or use the arrow keys."><div class="stg"><div class="trk" id="plrTrk">${sc.map((s,i)=>`<div class="sc${i?' after':' on'}" data-i="${i}">${s.html}</div>`).join('')}</div><div class="fg" id="plrFg" style="opacity:0"></div></div></div>
   <div class="pcap" id="plrCap" aria-live="polite"></div>
+  <div class="phint" id="plrHint" aria-hidden="true"><span class="harr">\u2039</span> Swipe to see the next step <span class="harr r">\u203A</span></div>
   <div class="pdots" role="group" aria-label="Steps">${sc.map((s,i)=>`<button data-act="plr-go" data-i="${i}" aria-label="Show step ${i+1}"></button>`).join('')}</div></div>`;
 }
 let plrT=0;
-function plrShow(i){
+function plrShow(i,quiet){
   const el=$('#plr');if(!el)return;
-  const sc=PLR[el.dataset.id];i=((i%sc.length)+sc.length)%sc.length;el.dataset.i=i;
+  const sc=PLR[el.dataset.id];i=Math.max(0,Math.min(sc.length-1,i));
+  el.dataset.i=i;
   const nodes=el.querySelectorAll('.sc');
-  nodes.forEach((n,k)=>n.classList.toggle('on',k===i));
+  nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('before',k<i);n.classList.toggle('after',k>i);});
   el.querySelectorAll('.pdots button').forEach((n,k)=>n.classList.toggle('on',k===i));
   $('#plrCap').textContent=(i+1)+' of '+sc.length+'. '+sc[i].cap;
-  const fg=$('#plrFg'),stg=el.querySelector('.stg');fg.classList.remove('tp');
+  const hint=$('#plrHint');if(hint)hint.classList.remove('show');
+  const fg=$('#plrFg');fg.classList.remove('tp');fg.style.opacity='0';
   const tg=sc[i].tap?nodes[i].querySelector(sc[i].tap):null;
   if(tg){
-    const r=tg.getBoundingClientRect(),s=stg.getBoundingClientRect();
-    fg.style.opacity='1';fg.style.left=(r.left+r.width/2-s.left)+'px';fg.style.top=(r.top+r.height/2-s.top)+'px';
-    setTimeout(()=>{if($('#plrFg')===fg&&+el.dataset.i===i)fg.classList.add('tp');},800);
-  }else fg.style.opacity='0';
+    const r=tg.getBoundingClientRect(),o=nodes[i].getBoundingClientRect();
+    const x=r.left+r.width/2-o.left,y=r.top+r.height/2-o.top;
+    setTimeout(()=>{if($('#plrFg')!==fg||+el.dataset.i!==i)return;fg.style.left=x+'px';fg.style.top=y+'px';fg.style.opacity='1';},quiet?0:480);
+    setTimeout(()=>{if($('#plrFg')===fg&&+el.dataset.i===i)fg.classList.add('tp');},quiet?800:1300);
+  }
+  plrTimer();
+}
+/* no autoplay: after 4 seconds on one step, nudge the slide sideways to show it can be swiped */
+function plrNudge(){
+  const e=$('#plr');if(!e)return false;
+  if(e.offsetParent===null)return true;
+  const i=+e.dataset.i||0;if(i>=PLR[e.dataset.id].length-1)return false;
+  const h=$('#plrHint');if(h)h.classList.add('show');
+  const t=$('#plrTrk');
+  if(t){t.classList.remove('nudge');void t.offsetWidth;t.classList.add('nudge');}
+  return true;
 }
 function plrTimer(){
-  clearInterval(plrT);
-  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
-  plrT=setInterval(()=>{const e=$('#plr');if(!e||e.offsetParent===null){if(!e)clearInterval(plrT);return;}plrShow((+e.dataset.i||0)+1);},4200);
+  clearTimeout(plrT);
+  const tick=()=>{if(plrNudge())plrT=setTimeout(tick,5000);};
+  plrT=setTimeout(tick,4000);
 }
-function plrStart(){clearInterval(plrT);if(!$('#plr'))return;plrShow(0);plrTimer();}
+function plrStart(){clearTimeout(plrT);if(!$('#plr'))return;plrShow(0,true);}
+/* swipe right to left for the next step, left to right to go back */
+(function(){
+  let sx=0,sy=0,down=false;
+  document.addEventListener('pointerdown',ev=>{const p=ev.target.closest&&ev.target.closest('#plr .ph');if(!p)return;down=true;sx=ev.clientX;sy=ev.clientY;});
+  document.addEventListener('pointerup',ev=>{
+    if(!down)return;down=false;
+    const e=$('#plr');if(!e)return;
+    const dx=ev.clientX-sx,dy=ev.clientY-sy;
+    if(Math.abs(dx)<36||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    plrShow((+e.dataset.i||0)+(dx<0?1:-1));
+  });
+  document.addEventListener('pointercancel',()=>{down=false;});
+  document.addEventListener('keydown',ev=>{
+    if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;
+    const p=ev.target.closest&&ev.target.closest('#plr .ph');if(!p)return;
+    const e=$('#plr');plrShow((+e.dataset.i||0)+(ev.key==='ArrowRight'?1:-1));ev.preventDefault();
+  });
+})();
 function a2Html(){
   const m=ui.a2;
   if(m==='done')return `<div class="sutop"><div class="sudots"></div><span></span></div>
@@ -1947,7 +1993,7 @@ function setupHtml(step){
     <p class="sunote">Tap Edit on a list to add or remove items. Tap an idea to add it, or type your own, and pick an icon for each one.</p>`;
   }else if(step===3){
     b=`<h2>Adding your medications</h2><p class="sulead">You don't have to type the whole name. Start typing and pick from the list.</p>${playerHtml('meds')}
-    <p class="sunote">Brand and generic names both work, so Seroquel or quetiapine finds the same one. It picks the category for you. Check the strength against your label.</p>`;
+    <p class="sunote">Brand and generic names both work, so Seroquel or quetiapine finds the same one. It picks the category for you. Check the strength against your label. Save changes adds the medication, so there is no separate Add step.</p>`;
   }else if(step===4){
     b=`<h2>Back up your data</h2><p class="sulead">Your entries live only on this device. A private backup file lets you get them back if you lose or reset it.</p>${playerHtml('backup')}
     <p class="sunote">It is in Options, under Data and privacy. You can also turn on a weekly backup reminder there.</p>`;
@@ -1969,6 +2015,22 @@ function setupHtml(step){
 function renderSetup(){const el=$('#setup');if(!el)return;el.innerHTML=setupHtml(ui.suStep||0);el.scrollTop=0;plrStart();}
 function openSetup(){ui.suStep=0;const el=$('#setup');if(!el)return;el.hidden=false;renderSetup();}
 function closeSetup(){const el=$('#setup');if(el){el.hidden=true;el.innerHTML='';}clearInterval(plrT);ui.a2=false;showTab('today');}
+function medAddPending(quiet){
+  if(ui.edit!=='meds')return false;
+  const ne=$('#medName'),me=$('#medMg');if(!ne)return false;
+  const n=ne.value.trim().replace(/\s+/g,' ').slice(0,50);
+  if(!n){if(!quiet)ne.focus();return false;}
+  const mg=parseFloat(me&&me.value);let v=n;
+  if(isFinite(mg)&&mg>0&&mg<=100000)v=n+' '+(+mg.toFixed(2))+' mg';
+  {const rl=MEDREL.filter(f=>f[0]===ui.medRel)[0];if(rl)v+=' \u00B7 '+rl[2];}
+  {const fq=MEDFREQ.filter(f=>f[0]===ui.medFreq)[0];if(fq)v+=' \u00B7 '+fq[2];}
+  v=v.slice(0,90);ui.medFreq='';ui.medRel='';ui.medPick='';
+  const cat=medCatOk(ui.medCat)?ui.medCat:MEDCATS[0][0];
+  const ex=ui.draft.filter(x=>x.t===v)[0];
+  if(ex){ex.gone=false;}else ui.draft.push({t:v,isNew:true,ic:'',ic0:'',cat:cat});
+  if(!quiet){lsRender();const n2=$('#medName');if(n2)n2.focus();}
+  return true;
+}
 function medEditor(title){
   const key='meds',list=db.settings.meds,lu=db.settings.listUndo,un=lu&&lu.k===key&&Array.isArray(lu.prev);
   let body;
@@ -1980,10 +2042,11 @@ function medEditor(title){
     body=`${groups}
       <div class="sub">Add a medication</div>
       <div class="medcats" role="group" aria-label="Medication type">${MEDCATS.map(c=>`<button type="button" class="medcat" data-act="ls-medcat" data-c="${c[0]}" aria-pressed="${cc===c[0]}" style="--tc:${c[3]}">${iconSvg(c[2])}<span>${c[1]}</span></button>`).join('')}</div>
-      <div class="row"><input type="text" id="medName" maxlength="50" autocomplete="off" autocapitalize="words" placeholder="Medication name, brand or generic" aria-label="Medication name"><input type="number" id="medMg" class="mgin" inputmode="decimal" min="0" step="any" placeholder="mg" aria-label="Dose in milligrams"><button class="btn" data-act="ls-medadd">Add</button></div>
-      <div id="medDoses" class="dosechips" role="group" aria-label="Common strengths"></div>
-      <div class="dosechips" role="group" aria-label="How often you take it"><span class="dlbl">How often (optional)</span>${MEDFREQ.map(f=>`<button type="button" class="dose" data-act="ls-medfreq" data-f="${f[0]}" aria-pressed="${ui.medFreq===f[0]}">${f[1]}</button>`).join('')}</div>
+      <div class="row"><input type="text" id="medName" maxlength="50" autocomplete="off" autocapitalize="words" placeholder="Medication name, brand or generic" aria-label="Medication name"><input type="number" id="medMg" class="mgin" inputmode="decimal" min="0" step="any" placeholder="mg" aria-label="Dose in milligrams"><button class="btn" data-act="ls-medadd">Add another</button></div>
       <div id="medSug" class="medsug" aria-live="polite"></div>
+      <div id="medDoses" class="dosechips" role="group" aria-label="Common strengths"></div>
+      <div class="dosechips" role="group" aria-label="Release type"><span class="dlbl">Release type (optional)</span>${MEDREL.map(f=>`<button type="button" class="dose" data-act="ls-medrel" data-r="${f[0]}" aria-pressed="${ui.medRel===f[0]}">${f[1]}</button>`).join('')}</div>
+      <div class="dosechips" role="group" aria-label="How often you take it"><span class="dlbl">How often (optional)</span>${MEDFREQ.map(f=>`<button type="button" class="dose" data-act="ls-medfreq" data-f="${f[0]}" aria-pressed="${ui.medFreq===f[0]}">${f[1]}</button>`).join('')}</div>
       <p class="stat" role="status">${dirty?'Not saved yet'+(nNew?'. Adding '+nNew:'')+(nGone?'. Removing '+nGone:'')+'.':'Nothing changes until you press Save changes.'}</p>
       <div class="row"><button class="btn primary" data-act="ls-save" ${dirty?'':'disabled'}>Save changes</button><button class="btn" data-act="ls-cancel">Cancel</button></div>`;
   }else{
@@ -2388,8 +2451,7 @@ function act(a,b){
     case 'bk-guide':ui.guide=true;ui.guideTab='backup';{const el=$('#setup');if(el){el.hidden=false;renderSetup();}}break;
     case 'guide-tab':ui.guideTab=b.dataset.v;renderSetup();break;
     case 'guide-close':guideClose();break;
-    case 'plr-go':plrShow(+b.dataset.i);plrTimer();break;
-    case 'plr-next':{const e=$('#plr');if(e){plrShow((+e.dataset.i||0)+1);plrTimer();}break;}
+    case 'plr-go':plrShow(+b.dataset.i);break;
     case 'a2-open':openA2hs('replay');break;
     case 'a2-close':case 'a2-skip':a2Leave();break;
     case 'a2-done':ui.a2='done';renderSetup();break;
@@ -2472,15 +2534,16 @@ function act(a,b){
     case 'ls-del':{const x=ui.draft[+b.dataset.i];if(!x)break;if(x.isNew)ui.draft.splice(+b.dataset.i,1);else x.gone=true;lsRender();break;}
     case 'ls-undel':{const x=ui.draft[+b.dataset.i];if(x)x.gone=false;lsRender();break;}
     case 'ls-idea':{if(!ui.edit)break;const t=b.dataset.t;const ex=ui.draft.filter(x=>x.t===t)[0];if(ex)ex.gone=false;else ui.draft.push({t:t,isNew:true,ic:'',ic0:''});lsRender();break;}
-    case 'med-pick':{const i=+b.dataset.i,k=+b.dataset.k,m=MEDDB[i];if(!m)break;const ne=$('#medName'),me=$('#medMg');if(ne)ne.value=medPickName(i,k).slice(0,50);ui.medPick=ne?ne.value:'';ui.medCat=m[0];$$('.medcat').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===ui.medCat)));const sg=$('#medSug');if(sg)sg.innerHTML='';if(me)me.value='';const dc=$('#medDoses');if(dc)dc.innerHTML=m[3].length?'<span class="dlbl">Common strengths, check your label</span>'+m[3].map(v=>`<button type="button" class="dose" data-act="med-dose" data-v="${v}" aria-pressed="false">${v} mg</button>`).join(''):'';if(me&&!m[3].length)me.focus();break;}
+    case 'med-pick':{const i=+b.dataset.i,k=+b.dataset.k,m=MEDDB[i];if(!m)break;const ne=$('#medName'),me=$('#medMg');if(ne)ne.value=medPickName(i,k).slice(0,50);ui.medPick=ne?ne.value:'';ui.medCat=m[0];ui.medRel=/(^|[ (])(XR|ER|SR|CR|XL|LA|CD|XT)([ )]|$)/i.test(ne?ne.value:'')?'er':'';$$('[data-act=ls-medrel]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===ui.medRel)));$$('.medcat').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===ui.medCat)));const sg=$('#medSug');if(sg)sg.innerHTML='';if(me)me.value='';const dc=$('#medDoses');if(dc)dc.innerHTML=m[3].length?'<span class="dlbl">Common strengths, check your label</span>'+m[3].map(v=>`<button type="button" class="dose" data-act="med-dose" data-v="${v}" aria-pressed="false">${v} mg</button>`).join(''):'';if(me&&!m[3].length)me.focus();break;}
     case 'ls-medfreq':{ui.medFreq=ui.medFreq===b.dataset.f?'':b.dataset.f;$$('[data-act=ls-medfreq]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===ui.medFreq)));break;}
-    case 'med-dose':{const me=$('#medMg');if(me)me.value=b.dataset.v;$$('.dose').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));break;}
+    case 'med-dose':{const me=$('#medMg');if(me)me.value=b.dataset.v;$$('#medDoses .dose').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));break;}
     case 'ls-medcat':{if(medCatOk(b.dataset.c)){ui.medCat=b.dataset.c;$$('.medcat').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===ui.medCat)));}break;}
-    case 'ls-medadd':{if(ui.edit!=='meds')break;const ne=$('#medName'),me=$('#medMg');if(!ne)break;const n=ne.value.trim().replace(/\s+/g,' ').slice(0,50);if(!n){ne.focus();break;}const mg=parseFloat(me&&me.value);let v=n;if(isFinite(mg)&&mg>0&&mg<=100000)v=n+' '+(+mg.toFixed(2))+' mg';{const fq=MEDFREQ.filter(f=>f[0]===ui.medFreq)[0];if(fq)v+=' \u00B7 '+fq[2];}v=v.slice(0,80);ui.medFreq='';const cat=medCatOk(ui.medCat)?ui.medCat:MEDCATS[0][0];const ex=ui.draft.filter(x=>x.t===v)[0];if(ex){ex.gone=false;}else ui.draft.push({t:v,isNew:true,ic:'',ic0:'',cat:cat});lsRender();const n2=$('#medName');if(n2)n2.focus();break;}
+    case 'ls-medadd':medAddPending(false);break;
+    case 'ls-medrel':{ui.medRel=ui.medRel===b.dataset.r?'':b.dataset.r;$$('[data-act=ls-medrel]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===ui.medRel)));break;}
     case 'ls-ic':{const i=+b.dataset.i;ui.pickI=ui.pickI===i?null:i;lsRender();break;}
     case 'ls-icset':{const x=ui.draft[ui.pickI];if(x){x.ic=b.dataset.k||'';}ui.pickI=null;lsRender();break;}
     case 'ls-cancel':ui.edit=null;ui.pickI=null;ui.draft=[];lsRender();break;
-    case 'ls-save':{const k=ui.edit;if(!k||!listDirty())break;const prev=(db.settings[k]||[]).slice();db.settings[k]=ui.draft.filter(x=>!x.gone).map(x=>x.t);if(ICONLISTS.indexOf(k)>=0){const ic=db.settings.icons;ui.draft.forEach(x=>{if(x.gone||!x.ic)delete ic[x.t];else ic[x.t]=x.ic;});}db.settings.listUndo={k:k,prev:prev,prevCats:k==='meds'?Object.assign({},db.settings.medCats):null};if(k==='meds'){const mc={};ui.draft.forEach(x=>{if(!x.gone&&x.cat&&x.cat!=='other'&&medCatOk(x.cat))mc[x.t]=x.cat;});db.settings.medCats=mc;}ui.edit=null;ui.pickI=null;ui.draft=[];save();lsRender();toast('Saved');break;}
+    case 'ls-save':{const k=ui.edit;if(k==='meds')medAddPending(true);if(!k||!listDirty())break;const prev=(db.settings[k]||[]).slice();db.settings[k]=ui.draft.filter(x=>!x.gone).map(x=>x.t);if(ICONLISTS.indexOf(k)>=0){const ic=db.settings.icons;ui.draft.forEach(x=>{if(x.gone||!x.ic)delete ic[x.t];else ic[x.t]=x.ic;});}db.settings.listUndo={k:k,prev:prev,prevCats:k==='meds'?Object.assign({},db.settings.medCats):null};if(k==='meds'){const mc={};ui.draft.forEach(x=>{if(!x.gone&&x.cat&&x.cat!=='other'&&medCatOk(x.cat))mc[x.t]=x.cat;});db.settings.medCats=mc;}ui.edit=null;ui.pickI=null;ui.draft=[];save();lsRender();toast('Saved');break;}
     case 'ls-undo':{const lu=db.settings.listUndo,k=b.dataset.list;if(lu&&lu.k===k&&Array.isArray(lu.prev)){db.settings[k]=lu.prev.filter(x=>typeof x==='string');if(k==='meds'&&lu.prevCats&&typeof lu.prevCats==='object')db.settings.medCats=lu.prevCats;db.settings.listUndo=null;save();lsRender();toast('Change undone');}break;}
     case 'med-add':{const el=$('#medNew');const v=el.value.trim().slice(0,80);if(!v)break;if(db.settings.meds.indexOf(v)<0)db.settings.meds.push(v);save();renderOptions();$('#medNew').focus();break;}
     case 'med-del':db.settings.meds.splice(+b.dataset.i,1);save();renderOptions();break;
@@ -2800,7 +2863,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('input',ev=>{
   const t=ev.target,day=curDay();
-  if(t.id==='medName'){const sg=$('#medSug'),dc=$('#medDoses');if(dc&&t.value!==ui.medPick)dc.innerHTML='';if(sg)sg.innerHTML=t.value===ui.medPick?'':medSugHtml(t.value);return;}
+  if(t.id==='medName'){const sv=$('[data-act=ls-save]');if(sv)sv.disabled=!(listDirty()||t.value.trim());const sg=$('#medSug'),dc=$('#medDoses');if(dc&&t.value!==ui.medPick)dc.innerHTML='';if(sg)sg.innerHTML=t.value===ui.medPick?'':medSugHtml(t.value);return;}
   if(t.id==='sleepIn'){
     const v=parseFloat(t.value);
     edit(day,e=>{if(isNaN(v))delete e.sleep;else e.sleep=Math.min(24,Math.max(0,v));});
