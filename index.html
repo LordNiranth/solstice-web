@@ -624,7 +624,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.6.1';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
@@ -1074,6 +1074,48 @@ function confirmTap(b,fn){
 }
 
 /* banner */
+/* update check: reads one small public file with the newest version number */
+const UPD_URL='https://lordniranth.github.io/solstice-web/version.json';
+const UPD_KEY='solstice.upd';
+const upd={auto:true,last:0,found:null,later:'',status:'',busy:false};
+try{const u=JSON.parse(localStorage.getItem(UPD_KEY)||'{}');if(typeof u.auto==='boolean')upd.auto=u.auto;if(typeof u.later==='string')upd.later=u.later;if(+u.last>0)upd.last=+u.last;}catch(e){}
+function updSave(){try{localStorage.setItem(UPD_KEY,JSON.stringify({auto:upd.auto,last:upd.last,later:upd.later}));}catch(e){}}
+function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1;}return 0;}
+function updText(){
+  if(upd.busy)return 'Checking...';
+  if(upd.status)return upd.status;
+  if(upd.found)return 'Version '+upd.found.version+' is ready. You have '+APP_VERSION+'.';
+  return 'You have version '+APP_VERSION+'.';
+}
+function updStat(t){if(t!==undefined)upd.status=t;const el=document.getElementById('updStat');if(el)el.textContent=updText();}
+async function updCheck(manual){
+  if(upd.busy)return;
+  upd.busy=true;if(manual)updStat('');
+  try{
+    const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);
+    const r=await fetch(UPD_URL+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);
+    if(!r.ok)throw new Error('http');
+    const j=await r.json();
+    if(!j||!/^\d+\.\d+\.\d+$/.test(j.version))throw new Error('bad');
+    upd.last=Date.now();
+    if(verCmp(j.version,APP_VERSION)>0){upd.found={version:j.version,apk:(typeof j.apk==='string'&&/^https:\/\//.test(j.apk))?j.apk:''};upd.status='';}
+    else{upd.found=null;upd.status=manual?'You have the newest version ('+APP_VERSION+').':'';}
+  }catch(e){upd.status=manual?'Could not check. Make sure you are online and try again.':'';}
+  upd.busy=false;updSave();updStat();renderBanner();
+}
+function updMaybe(){if(upd.auto&&!upd.busy&&Date.now()-upd.last>216e5)updCheck(false);}
+function updBanner(){
+  const f=upd.found;if(!f||upd.later===f.version)return '';
+  if(NATIVE){if(!f.apk)return '';return `<div class="note"><span>Solstice ${f.version} is ready. Download it, then open the file to install over this version. Your entries stay.</span><span class="row"><button class="btn primary" data-act="upd-dl">Download</button><button class="btn" data-act="upd-later">Later</button></span></div>`;}
+  return `<div class="note"><span>A new version of Solstice (${f.version}) is ready.</span><span class="row"><button class="btn primary" data-act="upd-now">Update now</button><button class="btn" data-act="upd-later">Later</button></span></div>`;
+}
+function updBlock(){
+  return `<div class="blk"><h3>Updates</h3><p class="stat" id="updStat">${updText()}</p>
+    <label class="opt"><input type="checkbox" id="updAuto" ${upd.auto?'checked':''}><span>Look for a new version when I open Solstice</span></label>
+    <p class="stat">${NATIVE?'Solstice works fully offline. Checking for updates is the only time it goes online. You can switch it off here. It reads a small public file with the newest version number and sends nothing about you.':'A check reads a small public file with the newest version number and sends nothing about you.'}</p>
+    <div class="row"><button class="btn" data-act="upd-check">Check for updates</button></div></div>`;
+}
+
 function renderBanner(){
   const el=$('#banner');if(!el)return;
   let h='';
@@ -1084,6 +1126,7 @@ function renderBanner(){
   const bkr=db.settings.backupRem&&db.settings.backupRem.on;
   const stale=!lb||(Date.now()-new Date(lb).getTime()>(bkr?7:14)*864e5);
   if(!ui.bannerOff&&real>=(bkr?1:5)&&stale&&storageOK)h+='<div class="note"><span>Your entries live only on this device. Save a private backup so you do not lose them.</span><span class="row"><button class="btn" data-act="go" data-to="options" data-opt="data">Back up</button><button class="btn" data-act="banner-off">Later</button></span></div>';
+  h+=updBanner();
   el.innerHTML=h;
 }
 
@@ -2191,6 +2234,7 @@ function renderOptions(){
     <div class="blk"><p class="stat">Entries are saved only on this device. Clearing site data, uninstalling, using a private window or opening the page on another device starts with an empty log, so save a private backup now and then. This is a personal log and not medical advice.</p></div>
     ${needA2hs()?`<div class="blk"><h3>Home Screen app</h3><p class="stat">Add Solstice to your iPhone Home Screen so it opens like an app. See it step by step.</p><button class="btn" data-act="a2-open">Show me how</button></div>`:''}
     <div class="blk"><h3>Setup tour</h3><p class="stat">Replay the quick tour of mood faces, colors, tags and medications. Nothing is changed unless you pick something.</p><button class="btn" data-act="su-open">Replay setup</button></div>
+    ${updBlock()}
     <p class="muted" style="text-align:center;margin:6px 0 0;font-size:12.5px">Solstice v${APP_VERSION}</p>`:''}
   </div>`;
   updatePhotoStat();
@@ -2476,6 +2520,10 @@ function act(a,b){
     case 'a2-close':case 'a2-skip':a2Leave();break;
     case 'a2-done':ui.a2='done';renderSetup();break;
     case 'a2-back':ui.a2='first';renderSetup();break;
+    case 'upd-check':updCheck(true);break;
+    case 'upd-later':if(upd.found){upd.later=upd.found.version;updSave();renderBanner();}break;
+    case 'upd-now':{const go=()=>location.reload();try{navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}):0).then(go,go);}catch(e){go();}break;}
+    case 'upd-dl':if(upd.found&&upd.found.apk){if(NATIVE)location.href=upd.found.apk;else window.open(upd.found.apk,'_blank','noopener');}break;
     case 'bk-day':{const d=+b.dataset.d;db.settings.backupRem.day=d;save();$$('[data-act=bk-day]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.d===d)));bkSchedule();break;}
     case 'su-next':ui.suStep=Math.min(SU_STEPS-1,(ui.suStep||0)+1);renderSetup();break;
     case 'su-back':ui.suStep=Math.max(0,(ui.suStep||0)-1);renderSetup();break;
@@ -2917,6 +2965,7 @@ document.addEventListener('change',ev=>{
     if(t.checked)remEnable();
     else{db.settings.reminder.on=false;save();renderOptions();remQueue(100);}
   }
+  else if(t.id==='updAuto'){upd.auto=t.checked;updSave();if(t.checked)updCheck(false);}
   else if(t.id==='bkOn'){
     if(t.checked)bkEnable();
     else{db.settings.backupRem.on=false;save();renderOptions();renderBanner();bkSchedule();}
@@ -2974,6 +3023,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){ui.hiddenAt=Date.now();return;}
   if(db.settings.pin&&ui.unlocked&&ui.hiddenAt&&Date.now()-ui.hiddenAt>120000){lockNow();return;}
   if(LN)remQueue(300);
+  updMaybe();
   if(ui.unlocked&&ui.tab==='today'&&ui.renderedDay!==curDay())renderLog();
 });
 window.addEventListener('hashchange',()=>{const t=hashTab();if(ui.unlocked&&t!==ui.tab)showTab(t);else if(!ui.unlocked)ui.tab=t;});
@@ -3074,6 +3124,8 @@ function runIntro(){
 /* start */
 load();
 if(migrateTags())save();
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}});}
+setTimeout(updMaybe,2500);
 applyTheme();
 if(LN){remSetup();remQueue(800);}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyPalette();nativeBars();});}catch(e){}
