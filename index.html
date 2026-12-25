@@ -103,9 +103,9 @@ button{font:inherit;color:inherit}
 
 .seg{display:grid;gap:6px}
 .s5{grid-template-columns:repeat(5,minmax(0,1fr))}.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.seg button,.chips button,.btn,.medrow button{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:14px;cursor:pointer}
+.seg button,.chips button,.btn,.medrow button,.modeb{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:14px;cursor:pointer}
 .seg button{font:500 12.5px var(--font-body);padding:4px 2px}
-.seg button[aria-pressed=true],.chips button[aria-pressed=true],.medrow button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true],.medrow button[aria-pressed=true],.modeb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{padding:6px 12px;border-radius:999px;font-size:14px}
 
@@ -316,9 +316,10 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 .icgrid svg{width:22px;height:22px;color:var(--tc,var(--accent));stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chips.ro{margin-bottom:4px}
 .modes{display:grid;gap:10px}
-.modeb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border-radius:18px}
-.modeb b{font-size:17px}
-.modeb span{font-size:14px;font-weight:400;opacity:.85;line-height:1.35}
+.modeb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;font-family:var(--font-body);color:var(--ink);width:100%}
+.modeb[aria-pressed=true]{color:var(--on-accent)}
+.modeb b{font-size:17px;font-weight:600}
+.modeb span{font-size:14px;font-weight:400;line-height:1.35;color:inherit;opacity:.9}
 .usu{display:flex;align-items:center;gap:6px;margin:2px 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .usu::-webkit-scrollbar{display:none}
 .usu .usul{flex:0 0 auto;font:600 11px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -636,7 +637,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.7.1';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
