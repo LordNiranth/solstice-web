@@ -315,6 +315,10 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 .icgrid button[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
 .icgrid svg{width:22px;height:22px;color:var(--tc,var(--accent));stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chips.ro{margin-bottom:4px}
+.modes{display:grid;gap:10px}
+.modeb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border-radius:18px}
+.modeb b{font-size:17px}
+.modeb span{font-size:14px;font-weight:400;opacity:.85;line-height:1.35}
 .usu{display:flex;align-items:center;gap:6px;margin:2px 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .usu::-webkit-scrollbar{display:none}
 .usu .usul{flex:0 0 auto;font:600 11px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -632,7 +636,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.6.4';
+const APP_VERSION='1.7.0';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
@@ -649,7 +653,12 @@ const DEFAULT_PPL=['Family','Partner','Friends','Kids','Pets','Coworkers','Neigh
 /* ideas for tag-style lists (filled in below once their defaults exist) */
 var IDEAS={careList:DEFAULT_CARE.concat(['Took a bath','Called someone','Had a snack','Listened to music','Got some sunlight','Asked for help']),actList:DEFAULT_ACTS.concat(['Cycling','Swimming','Yoga','Baking','Sports','Board games','Shopping','Hiking','Alcohol','Caffeine','Routine off','Busy day','Quiet day','Travel','Deadline','Celebration','Conflict']),pplList:DEFAULT_PPL.concat(['Parents','Classmates','Roommates','Grandparents']),tags:DEFAULT_TAGS.concat(['Busy day','Quiet day','Conflict','Travel','Headache','Sick','Deadline','Celebration'])};
 const SQ=['Poor','Fair','Good','Great'];
-const SECS=[['care','Self-care checklist'],['acts','Activities and people'],['good','One good thing'],['sleepx','Sleep details'],['photos','Photos']];
+const MODEKEYS=['dep','energy','irr','anx','weekly','care','acts','good','sleepx','photos'];
+function modeNow(){const sc=db.settings.sec;const n=MODEKEYS.filter(k=>sc[k]).length;return n===0?'quick':n===MODEKEYS.length?'full':'custom';}
+function applyMode(m){MODEKEYS.forEach(k=>{db.settings.sec[k]=(m==='full');});save();}
+const MODEINFO=[['quick','Quick','Mood, sleep, medication and a note. About 20 seconds.'],['full','Full','Adds depression, energy, irritability, anxiety, activities, self-care, a good thing, photos and the weekly check.']];
+function modeButtons(){const m=modeNow();return `<div class="modes" role="group" aria-label="Check-in size">${MODEINFO.map(o=>`<button type="button" class="modeb" data-act="mode" data-v="${o[0]}" aria-pressed="${m===o[0]}"><b>${o[1]}</b><span>${o[2]}</span></button>`).join('')}</div>`;}
+const SECS=[['dep','Depression and symptoms'],['energy','Energy'],['irr','Irritability'],['anx','Anxiety'],['weekly','Weekly check'],['care','Self-care checklist'],['acts','Activities and people'],['good','One good thing'],['sleepx','Sleep details'],['photos','Photos']];
 const MAXPH=4;
 const MOOD_STYLES=[['sprouts','Sprouts'],['sky','Sky'],['sunmoon','Sun and Moon'],['plants','Plants'],['colors','Colors only']];
 /* Sprouts and Sky are set aside for now: the drawings stay in the code, but they are not offered and nobody lands on them. Empty this list to bring them back. */
@@ -699,7 +708,7 @@ function migrateTags(){
   });
   st.tags=[];return true;
 }
-function freshDb(){return {entries:{},phq:{},settings:{meds:[],tags:[],symptoms:DEFAULT_SYMPTOMS.slice(),hTriggers:DEFAULT_TRIG.slice(),hHelped:DEFAULT_HELP.slice(),habitLabel:'Habit',showHabit:false,habitOffer:{state:'pending',next:''},theme:'system',reminder:{on:false,time:'21:00',days:[0,1,2,3,4,5,6]},backupRem:{on:false,day:0,time:'18:00'},habitInSummary:false,habitNote:'',pin:null,lastBackup:null,welcomed:false,careList:DEFAULT_CARE.slice(),actList:DEFAULT_ACTS.slice(),pplList:DEFAULT_PPL.slice(),icons:{},medCats:{},sec:{care:true,acts:true,good:true,sleepx:true,photos:true},moodStyle:'sunmoon',palette:'terracotta',name:'',anim:true,msgs:true}};}
+function freshDb(){return {entries:{},phq:{},settings:{meds:[],tags:[],symptoms:DEFAULT_SYMPTOMS.slice(),hTriggers:DEFAULT_TRIG.slice(),hHelped:DEFAULT_HELP.slice(),habitLabel:'Habit',showHabit:false,habitOffer:{state:'pending',next:''},theme:'system',reminder:{on:false,time:'21:00',days:[0,1,2,3,4,5,6]},backupRem:{on:false,day:0,time:'18:00'},habitInSummary:false,habitNote:'',pin:null,lastBackup:null,welcomed:false,careList:DEFAULT_CARE.slice(),actList:DEFAULT_ACTS.slice(),pplList:DEFAULT_PPL.slice(),icons:{},medCats:{},sec:{dep:true,energy:true,irr:true,anx:true,weekly:true,care:true,acts:true,good:true,sleepx:true,photos:true},moodStyle:'sunmoon',palette:'terracotta',name:'',anim:true,msgs:true}};}
 let db=freshDb();
 let storageOK=true;
 const ui={hday:null,v:null,phqOpen:false,phqDraft:[],tab:'today',day:null,month:'',range:30,pinForm:false,unlocked:false,bannerOff:false,renderedDay:'',exportKind:'',hiddenAt:0,closed:{},closedDay:'',optTab:'look',edit:null,draft:[]};
@@ -888,7 +897,7 @@ function applyPalette(){
 /* habit offer */
 function habitOfferDue(){
   const s=db.settings;
-  if(s.showHabit)return false;
+  if(s.showHabit||modeNow()==='quick')return false;
   const o=s.habitOffer;
   if(o.state==='never'||o.state==='added')return false;
   if(o.state==='snoozed')return !o.next||today()>=o.next;
@@ -1018,6 +1027,8 @@ function load(){
     if(p&&p.settings&&typeof p.settings==='object')db.settings=Object.assign(db.settings,p.settings);
     if(p&&p.phq&&typeof p.phq==='object')db.phq=p.phq;
     const df=freshDb().settings;
+    if(!db.settings.sec||typeof db.settings.sec!=='object')db.settings.sec={};
+    MODEKEYS.forEach(k=>{if(typeof db.settings.sec[k]!=='boolean')db.settings.sec[k]=true;});
     if(!Array.isArray(db.settings.meds))db.settings.meds=[];
     if(!Array.isArray(db.settings.tags))db.settings.tags=DEFAULT_TAGS.slice();
     ['symptoms','hTriggers','hHelped'].forEach(k=>{if(!Array.isArray(db.settings[k]))db.settings[k]=df[k];});
@@ -1359,6 +1370,7 @@ function latestPhq(){
 }
 function renderPhq(){
   const box=$('#phqBox');if(!box)return;
+  if(!db.settings.sec.weekly){box.innerHTML='';return;}
   const L=latestPhq();
   let h='<div class="sheet"><div class="blk"><div class="lbl"><span>Weekly check</span><span class="hint">PHQ-9</span></div>';
   if(ui.phqOpen){
@@ -1513,16 +1525,20 @@ function renderLog(){
       <div class="moods" role="group" aria-label="Mood">${MOODS.map((l,i)=>`<button class="mood mc${i}${faceMode()?' face':''}" data-act="mood" data-v="${i-3}" aria-pressed="false" aria-label="${l}, ${sgn(i-3)}">${faceMode()?moodFace(i)+`<span class="mn">${sgn(i-3)}</span>`:sgn(i-3)}</button>`).join('')}</div>
       <div class="ends"><span>Low</span><span>Steady</span><span>High</span></div>
       <p class="moodmsg" id="moodMsg" hidden></p></div>
-    <div class="blk" data-k="dep"><div class="lbl"><span>Depression</span><span class="hint" id="depHint"></span></div>
+${sec.dep?`    <div class="blk" data-k="dep"><div class="lbl"><span>Depression</span><span class="hint" id="depHint"></span></div>
       ${levelTiles('dep',DEP,LVCOL5D,'Depression level')}
       <div class="sub">Symptoms today</div>${flatTiles('sym',db.settings.symptoms,'Nothing listed. Add some in Options.')}${addLink('symptoms')}
-      <div class="callout" id="helpNote" hidden>${HELP988}</div></div>
-    <div class="blk" data-k="energy"><div class="lbl"><span>Energy</span></div>
-      ${levelTiles('energy',ENERGY,LVCOL5,'Energy')}</div>
-    <div class="blk" data-k="irr"><div class="lbl"><span>Irritability</span></div>
-      ${levelTiles('irritability',SEV,LVCOL4,'Irritability')}</div>
-    <div class="blk" data-k="anx"><div class="lbl"><span>Anxiety</span></div>
-      ${levelTiles('anxiety',SEV,LVCOL4,'Anxiety')}</div>
+      <div class="callout" id="helpNote" hidden>${HELP988}</div></div>`:''}
+
+${sec.energy?`    <div class="blk" data-k="energy"><div class="lbl"><span>Energy</span></div>
+      ${levelTiles('energy',ENERGY,LVCOL5,'Energy')}</div>`:''}
+
+${sec.irr?`    <div class="blk" data-k="irr"><div class="lbl"><span>Irritability</span></div>
+      ${levelTiles('irritability',SEV,LVCOL4,'Irritability')}</div>`:''}
+
+${sec.anx?`    <div class="blk" data-k="anx"><div class="lbl"><span>Anxiety</span></div>
+      ${levelTiles('anxiety',SEV,LVCOL4,'Anxiety')}</div>`:''}
+
     <div class="blk" data-k="sleep"><div class="lbl"><span>Sleep last night</span></div>
       <div class="stepper"><button class="icon" data-act="sleep-dec" aria-label="Half an hour less">\u2212</button><input id="sleepIn" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="\u2014" aria-label="Hours slept"><span class="unit">hours</span><button class="icon" data-act="sleep-inc" aria-label="Half an hour more">+</button></div>${sleepx}</div>
     <div class="blk" data-k="meds"><div class="lbl"><span>Medication</span></div>${medHtml}</div>
@@ -1552,8 +1568,7 @@ function syncLog(){
     $$('#v-today [data-act='+k+']').forEach(b=>b.setAttribute('aria-pressed',String(e[k]===+b.dataset.v)));
   });
   $$('#v-today [data-act=dep]').forEach(b=>b.setAttribute('aria-pressed',String(e.dep===+b.dataset.v)));
-  $('#depHint').textContent=e.dep==null?'':DEP[e.dep];
-  $('#helpNote').hidden=!(e.dep>=3);
+  {const dh=$('#depHint');if(dh)dh.textContent=e.dep==null?'':DEP[e.dep];const hn=$('#helpNote');if(hn)hn.hidden=!(e.dep>=3);}
   $$('#v-today [data-act=sym]').forEach(b=>b.setAttribute('aria-pressed',String(!!(e.sym&&e.sym.indexOf(b.dataset.t)>=0))));
   if($('#habitBlk')){
     const h=e.habit||{};
@@ -2063,48 +2078,52 @@ function bkBlock(){
     <label class="stat" for="bkTime">Time</label><input type="time" id="bkTime" value="${b.time}">`:''}
     <p class="stat">${LN?'A notification arrives once a week and opens this page. It says only \u201CTime for your weekly backup.\u201D':'This web version cannot send notifications by itself. Instead, a reminder shows at the top of the Check-in tab when it has been a week since your last backup.'}</p></div>`;
 }
-const SU_STEPS=8;
+function suSeq(){return ui.suFirst?[8,0,1,4,7]:[8,0,1,2,3,4,5,6,7];}
 function suTags(){const t=(db.settings.tags||[]).slice(0,3);let h=flatTiles('su-noop',t,'');let n=0;h=h.replace(/aria-pressed="false"/g,m=>(++n<=2?'aria-pressed="true"':m));return h;}
 function setupHtml(step){
   if(ui.guide)return guideHtml();
   if(ui.a2)return a2Html();
   const st=db.settings;let b='';
-  if(step===0){
+  const SEQ=suSeq(),sid=SEQ[step];
+  if(sid===8){
+    if(ui.suFirst&&!ui.suModeDone){ui.suModeDone=true;applyMode('quick');}
+    b=`<h2>How much do you want to see?</h2><p class="sulead">Start small if you like. You can change this any time in Options, under the Check-in tab.</p><div class="sucard">${modeButtons()}</div><p class="sunote">Nothing you save is ever lost. Hiding a section only hides it.</p>`;
+  }else if(sid===0){
     b=`<h2>Pick your little mood friends</h2><p class="sulead">They show how your day felt. Tap the set you like. You can change it any time.</p>
     <div class="sucard"><div class="seg s3" role="group" aria-label="Mood style">${MOOD_STYLES.filter(o=>styleOK(o[0])).map(o=>`<button data-act="su-style" data-v="${o[0]}" aria-pressed="${st.moodStyle===o[0]}">${o[1]}</button>`).join('')}</div>
     <div class="facerow" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>`<span class="fprev mc${i}">${st.moodStyle==='colors'?'<i></i>':moodFace(i)}</span>`).join('')}</div></div>
     <p class="sunote">From the lowest low on the left to the highest high on the right. They move a little when selected.</p><p class="sunote">Tip: you can skip this tour any time and replay it later from Options, under the Data tab.</p>`;
-  }else if(step===1){
+  }else if(sid===1){
     b=`<h2>Choose your colors</h2><p class="sulead">The whole app changes as you tap, so you can see it before you decide.</p>
     <div class="sucard"><div class="swatches" role="group" aria-label="Color theme">${Object.keys(PALETTES).map(k=>`<button class="sw" data-act="su-pal" data-v="${k}" aria-pressed="${st.palette===k}" aria-label="${PALETTES[k].name}"><i style="background:${PALETTES[k].dot}"></i><span>${PALETTES[k].name}</span></button>`).join('')}</div>
     <div class="sub">Light or dark</div>
     <div class="seg s3" role="group" aria-label="Theme">${[['system','Match my phone'],['light','Light'],['dark','Dark']].map(o=>`<button data-act="su-theme" data-v="${o[0]}" aria-pressed="${st.theme===o[0]}">${o[1]}</button>`).join('')}</div></div>`;
-  }else if(step===2){
+  }else if(sid===2){
     b=`<h2>Your lists</h2><p class="sulead">On the Check-in tab you tap what applies to your day. Activities, self-care, people and symptoms all work this way. Here is how to add your own.</p>${playerHtml('tags')}
     <p class="sunote">There is a + Add button under each list. You can also edit any list from Options, under the Check-in tab. Pick an icon for each item if you like.</p>`;
-  }else if(step===3){
+  }else if(sid===3){
     b=`<h2>Adding your medications</h2><p class="sulead">You don't have to type the whole name. Start typing and pick from the list.</p>${playerHtml('meds')}
     <p class="sunote">Brand and generic names both work, so Seroquel or quetiapine finds the same one. It picks the category for you. Check the strength against your label. Save changes adds the medication, so there is no separate Add step.</p>`;
-  }else if(step===4){
+  }else if(sid===4){
     b=`<h2>Back up your data</h2><p class="sulead">Your entries live only on this device. A private backup file lets you get them back if you lose or reset it.</p>${playerHtml('backup')}
     <p class="sunote">It is in Options, under Data and privacy. You can also turn on a weekly backup reminder there.</p>`;
-  }else if(step===5){
+  }else if(sid===5){
     b=`<h2>Restoring a backup</h2><p class="sulead">Moving to a new phone, or starting over? Upload your backup file and everything comes back.</p>${playerHtml('restore')}
     <p class="sunote">You need the passphrase you chose when you saved the file. There is no way to recover a lost one.</p>`;
-  }else if(step===6){
+  }else if(sid===6){
     b=`<h2>Daily check-in</h2><p class="sulead">A check-in takes under a minute, and nothing is required.</p>
     <div class="sucard"><p class="sunote" style="font-size:15px;color:var(--ink)"><b>Mood</b> is the only thing most days need. Open any section to add more, like sleep, medications or a note. Tap Done and it folds away.</p><p class="sunote" style="font-size:15px;color:var(--ink)"><b>History</b> shows your month, and <b>Trends</b> shows patterns over time.</p></div>`;
   }else{
     b=`<h2>You're all set${st.name?', '+esc(st.name):''}</h2><p class="sulead">Everything stays on this device. You can change any of this later in Options, and replay this tour from there too.</p>`;
   }
-  const dots=Array.from({length:SU_STEPS},(_,i)=>`<i class="${i===step?'on':''}"></i>`).join('');
-  const last=step===SU_STEPS-1;
-  return `<div class="sutop"><div class="sudots" aria-label="Step ${step+1} of ${SU_STEPS}">${dots}</div>${last?'<span></span>':'<button class="suskip" data-act="su-skip">Skip</button>'}</div>
+  const dots=Array.from({length:SEQ.length},(_,i)=>`<i class="${i===step?'on':''}"></i>`).join('');
+  const last=step===SEQ.length-1;
+  return `<div class="sutop"><div class="sudots" aria-label="Step ${step+1} of ${SEQ.length}">${dots}</div>${last?'<span></span>':'<button class="suskip" data-act="su-skip">Skip</button>'}</div>
   <div class="subody" key="${step}">${b}</div>
   <div class="sunav">${step>0?'<button class="btn" data-act="su-back">Back</button>':''}<button class="btn primary" data-act="${last?'su-skip':'su-next'}">${last?'Start my first check-in':'Next'}</button></div>`;
 }
 function renderSetup(){const el=$('#setup');if(!el)return;el.innerHTML=setupHtml(ui.suStep||0);el.scrollTop=0;plrStart();}
-function openSetup(){ui.suStep=0;const el=$('#setup');if(!el)return;el.hidden=false;renderSetup();}
+function openSetup(first){ui.suFirst=!!first;ui.suModeDone=false;ui.suStep=0;const el=$('#setup');if(!el)return;el.hidden=false;renderSetup();}
 function closeSetup(){const el=$('#setup');if(el){el.hidden=true;el.innerHTML='';}clearInterval(plrT);ui.a2=false;showTab('today');}
 function medAddPending(quiet){
   if(ui.edit!=='meds')return false;
@@ -2211,6 +2230,7 @@ function renderOptions(){
       <label class="opt"><input type="checkbox" id="optMsgs" ${st.msgs?'checked':''}><span>A short, kind note under your mood</span></label></div>
 `:''}
     ${T==='checkin'?`<p class="stat tabnote">Your lists change only when you press Save changes, and you can undo the last change to a list.</p>
+    <div class="blk"><div class="lbl"><span>Check-in size</span></div>${modeButtons()}${modeNow()==='custom'?'<p class="stat">You have a custom mix. Pick one to switch all sections at once.</p>':''}</div>
     <div class="blk"><div class="lbl"><span>Check-in sections</span></div>
       ${SECS.map(o=>`<label class="opt"><input type="checkbox" id="optSec-${o[0]}" ${st.sec[o[0]]?'checked':''}><span>${o[1]}</span></label>`).join('')}
       <p class="stat">Turning a section off only hides it. Anything you saved stays.</p></div>
@@ -2247,6 +2267,8 @@ function renderOptions(){
         <div class="row"><button class="btn primary" data-act="vault-unlock">Unlock and restore</button><button class="btn" data-act="vault-cancel">Cancel</button></div></div>
       <div class="stat" id="vaultMsg" role="status"></div>
       <p class="stat"><b>There is no way to recover a lost passphrase.</b> Keep it somewhere safe. Restoring adds the backup\u2019s days and photos to what is already here, and brings back your name, face style, color theme, lists, reminder and other settings. It does not include your PIN.</p></div>
+    <div class="row" style="margin:4px 0 10px"><button class="btn" data-act="data-more" aria-expanded="${!!ui.dataMore}">${ui.dataMore?'Show less':'More: export, lock, tour and more'}</button></div>
+    <div id="dataMore" ${ui.dataMore?'':'hidden'}>
     <div class="blk"><div class="lbl"><span>Share or export</span></div>
       <div class="row"><button class="btn" data-act="export-csv">Spreadsheet (CSV)</button><button class="btn" data-act="export-sum">Summary for a clinician</button><button class="btn" data-act="export-json">Plain text copy</button></div>
       <div id="exportBox" hidden><textarea id="exportOut" readonly rows="8" aria-label="Export text"></textarea>
@@ -2260,11 +2282,12 @@ function renderOptions(){
     <div class="blk"><div class="lbl"><span>Erase</span></div>
       <p class="muted">Deletes every entry, photo, medication, tag and the PIN from this device.</p>
       <div class="row"><button class="btn danger" data-act="erase">Erase everything</button></div></div>
-    <div class="blk"><div class="lbl"><span>Support</span></div><div class="callout">${HELP988}</div></div>
     <div class="blk"><p class="stat">Entries are saved only on this device. Clearing site data, uninstalling, using a private window or opening the page on another device starts with an empty log, so save a private backup now and then. This is a personal log and not medical advice.</p></div>
     ${needA2hs()?`<div class="blk"><h3>Home Screen app</h3><p class="stat">Add Solstice to your iPhone Home Screen so it opens like an app. See it step by step.</p><button class="btn" data-act="a2-open">Show me how</button></div>`:''}
     <div class="blk"><h3>Setup tour</h3><p class="stat">Replay the quick tour of mood faces, colors, tags and medications. Nothing is changed unless you pick something.</p><button class="btn" data-act="su-open">Replay setup</button></div>
     ${updBlock()}
+    </div>
+    <div class="blk"><div class="lbl"><span>Support</span></div><div class="callout">${HELP988}</div></div>
     <p class="muted" style="text-align:center;margin:6px 0 0;font-size:12.5px">Solstice v${APP_VERSION}</p>`:''}
   </div>`;
   updatePhotoStat();
@@ -2540,7 +2563,7 @@ function act(a,b){
     case 'rem-day':{const d=+b.dataset.d,arr=db.settings.reminder.days,i=arr.indexOf(d);if(i>=0)arr.splice(i,1);else arr.push(d);save();b.setAttribute('aria-pressed',String(i<0));remPaint();break;}
     case 'rem-test':remTest();break;
     case 'rem-exact':if(LN){LN.changeExactNotificationSetting().then(()=>remQueue(300)).catch(()=>{});}break;
-    case 'welcome-done':{const wn=$('#welcomeName');if(wn&&wn.value.trim())db.settings.name=wn.value.trim().slice(0,24);}db.settings.welcomed=true;save();$('#welcome').hidden=true;openSetup();break;
+    case 'welcome-done':{const wn=$('#welcomeName');if(wn&&wn.value.trim())db.settings.name=wn.value.trim().slice(0,24);}db.settings.welcomed=true;save();$('#welcome').hidden=true;openSetup(true);break;
     case 'bk-goto':{const t=b.dataset.t==='restore'?$('#restoreHd'):$('#bkForm');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});const f=b.dataset.t==='restore'?$('#vaultRestoreIn'):$('#vaultPass');if(f)setTimeout(()=>{try{f.focus({preventScroll:true});}catch(e){}},450);}break;}
     case 'bk-guide':ui.guide=true;ui.guideTab='backup';{const el=$('#setup');if(el){el.hidden=false;renderSetup();}}break;
     case 'guide-tab':ui.guideTab=b.dataset.v;renderSetup();break;
@@ -2556,7 +2579,9 @@ function act(a,b){
     case 'upd-now':{const go=()=>location.reload();try{navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}):0).then(go,go);}catch(e){go();}break;}
     case 'upd-dl':if(upd.found&&upd.found.apk){if(NATIVE)location.href=upd.found.apk;else window.open(upd.found.apk,'_blank','noopener');}break;
     case 'bk-day':{const d=+b.dataset.d;db.settings.backupRem.day=d;save();$$('[data-act=bk-day]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.d===d)));bkSchedule();break;}
-    case 'su-next':ui.suStep=Math.min(SU_STEPS-1,(ui.suStep||0)+1);renderSetup();break;
+    case 'mode':{if(b.dataset.v==='quick'||b.dataset.v==='full'){applyMode(b.dataset.v);const su=$('#setup');if(su&&!su.hidden)renderSetup();else renderOptions();}break;}
+    case 'data-more':{ui.dataMore=!ui.dataMore;const g=$('#dataMore');if(g)g.hidden=!ui.dataMore;b.setAttribute('aria-expanded',String(!!ui.dataMore));b.textContent=ui.dataMore?'Show less':'More: export, lock, tour and more';break;}
+    case 'su-next':ui.suStep=Math.min(suSeq().length-1,(ui.suStep||0)+1);renderSetup();break;
     case 'su-back':ui.suStep=Math.max(0,(ui.suStep||0)-1);renderSetup();break;
     case 'su-skip':closeSetup();break;
     case 'su-open':openSetup();break;
