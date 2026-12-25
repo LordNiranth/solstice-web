@@ -493,6 +493,9 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 .sfp u{display:block;width:150px;height:8px;border-radius:4px;background:#EADBCB;margin-top:10px;text-decoration:none}.sfp u.s{width:110px;margin-top:2px}
 .sfbar{position:absolute;left:10px;right:10px;bottom:10px;height:38px;border-radius:19px;background:rgba(244,244,247,.94);box-shadow:0 1px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px}
 .sfurl{font-size:11px;color:#222}
+.sfbar.old{bottom:46px;justify-content:center;padding:0 14px}
+.sftool{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;justify-content:space-around;align-items:center;background:rgba(244,244,247,.96);color:#2a6cf0;border-top:1px solid rgba(0,0,0,.08)}
+.sftool span{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
 .sfmore{width:26px;height:26px;border-radius:50%;background:#E3E3E8;display:flex;align-items:center;justify-content:center;gap:2px}
 .sfmore i{width:3.4px;height:3.4px;border-radius:50%;background:#222;display:block}
 .sfdim{position:absolute;inset:0;background:rgba(0,0,0,.22)}.sfdim.d2{background:rgba(0,0,0,.38)}
@@ -629,7 +632,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.6.3';
+const APP_VERSION='1.6.4';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
@@ -1884,6 +1887,7 @@ function apx(tab,inner,extra){
   <div class="apt">${T.map((t,i)=>`<span class="ab${i===tab?' on':''}${(extra&&extra.hit===i)?' hit':''}">${t}</span>`).join('')}</div>
   ${inner}<div class="anv"><span>Check-in</span><span>History</span><span>Trends</span><span class="on">Options</span></div></div>`;
 }
+const SHARE_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 const BK_FILE='solstice-'+(new Date().toISOString().slice(0,10))+'.moodvault';
 const PLR={
  a2hs:[
@@ -1980,18 +1984,24 @@ function plrStart(){clearTimeout(plrT);if(!$('#plr'))return;plrShow(0,true);}
     const e=$('#plr');plrShow((+e.dataset.i||0)+(ev.key==='ArrowRight'?1:-1));ev.preventDefault();
   });
 })();
+PLR.a2old=[
+  {cap:'Open the page in Safari. Tap the Share button at the bottom, the square with an arrow pointing up.',tap:'.hit',html:`<div class="sfp"><img src="${TOUCH_ICON}" width="46" height="46" alt=""><b>Solstice</b><i>The longest nights, the brightest days.</i><u></u><u class="s"></u></div><div class="sfbar old"><span class="sfurl">yourname.github.io</span></div><div class="sftool"><span>\u2039</span><span>\u203A</span><span class="hit">${SHARE_SVG}</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h8v14H3zM13 5h8v14h-8z"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h12v12H8zM4 7v14h12"/></svg></span></div>`},
+  PLR.a2hs[2],PLR.a2hs[3],PLR.a2hs[4]
+];
 function a2Html(){
   const m=ui.a2;
   if(m==='done')return `<div class="sutop"><div class="sudots"></div><span></span></div>
   <div class="subody"><h2>Nice. Open it from your Home Screen</h2><p class="sulead">Close Safari and tap the Solstice icon. The Home Screen copy starts fresh, so set it up there. It keeps its own saved data, separate from Safari.</p>
   <div class="sucard"><p class="sunote" style="font-size:15px;color:var(--ink)">Already entered things in Safari? Make a private backup in this copy (Options, Data and privacy), then restore it in the Home Screen copy.</p></div></div>
   <div class="sunav"><button class="btn" data-act="a2-back">Back</button></div>`;
-  const replay=m==='replay';
+  const replay=m==='replay';const v=ui.a2v==='old'?'old':'new';
   return `<div class="sutop"><div class="sudots"></div><span></span></div>
   <div class="subody"><h2>Add Solstice to your Home Screen</h2>
   <p class="sulead">Do this first, before you enter anything. The Home Screen copy keeps its own storage, so anything saved in Safari does not carry over to it.</p>
-  ${playerHtml('a2hs')}
-  <p class="sunote">This is a drawing of the steps on iOS 26. Your screen may look a little different.</p></div>
+  <p class="sunote" style="margin:0 0 6px;color:var(--ink)">What does the bottom of your Safari look like?</p>
+  <div class="chips" role="group" aria-label="Which Safari you have" style="margin-bottom:10px"><button type="button" data-act="a2-var" data-v="new" aria-pressed="${v==='new'}">Three dots \u2022\u2022\u2022</button><button type="button" data-act="a2-var" data-v="old" aria-pressed="${v==='old'}">A Share button</button></div>
+  ${playerHtml(v==='old'?'a2old':'a2hs')}
+  <p class="sunote">${v==='old'?'This is a drawing of the steps on iOS 18 and older.':'This is a drawing of the steps on iOS 26.'} Your screen may look a little different.</p></div>
   <div class="sunav">${replay?'<button class="btn primary" data-act="a2-close">Close</button>':'<button class="btn" data-act="a2-skip">Keep using Safari</button><button class="btn primary" data-act="a2-done">I added it</button>'}</div>`;
 }
 function openA2hs(mode){ui.a2=mode;const el=$('#setup');if(!el)return;el.hidden=false;renderSetup();}
@@ -2536,6 +2546,7 @@ function act(a,b){
     case 'guide-tab':ui.guideTab=b.dataset.v;renderSetup();break;
     case 'guide-close':guideClose();break;
     case 'plr-go':plrShow(+b.dataset.i);break;
+    case 'a2-var':ui.a2v=b.dataset.v==='old'?'old':'new';renderSetup();break;
     case 'a2-open':openA2hs('replay');break;
     case 'a2-close':case 'a2-skip':a2Leave();break;
     case 'a2-done':ui.a2='done';renderSetup();break;
