@@ -29,7 +29,7 @@ main > section:not([hidden]){animation:rise .4s ease both}
 #intro{position:fixed;inset:0;z-index:40;background:#B8582F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;cursor:pointer;transition:opacity .7s ease,visibility .7s}
 #intro.leave{opacity:0;visibility:hidden}
 #intro .ilogo{width:min(86vw,380px);height:auto;aspect-ratio:92/58;overflow:visible}
-#intro .iwave{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 4s cubic-bezier(.45,0,.25,1) .2s forwards}
+#intro .iwave{stroke-dasharray:100 200;stroke-dashoffset:100;animation:draw 4s cubic-bezier(.45,0,.25,1) .2s forwards}
 #intro .iname{font:700 clamp(30px,10vw,44px)/1 var(--font-display);letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:#FFF3E6;opacity:0;text-shadow:0 2px 24px rgba(90,30,5,.25);animation:nameIn 1.8s cubic-bezier(.2,.7,.2,1) 3.4s forwards}
 #intro .itag{font:italic 400 15px/1.3 var(--font-body);letter-spacing:.05em;color:rgba(255,243,230,.78);opacity:0;margin-top:-8px;animation:fadeIn 1.4s ease 4.3s forwards}
 #intro .itap{font:500 12.5px var(--font-body);letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#FFF3E6;background:none;border:0;padding:14px 18px;margin-top:26px;cursor:pointer;opacity:0;animation:fadeIn 1s ease 5.2s forwards,tapPulse 2.6s ease-in-out 6.2s infinite}
@@ -637,7 +637,7 @@ nav button[aria-current=page]{color:var(--accent);font-weight:600;background:var
 (function(){
 'use strict';
 const KEY='solstice.v1';
-const APP_VERSION='1.7.1';
+const APP_VERSION='1.7.2';
 const MEDFREQ=[['1','Once a day','once daily'],['2','Twice a day','twice daily'],['3','3 times a day','3\u00D7 daily'],['4','4 times a day','4\u00D7 daily'],['prn','As needed','as needed']];
 const MEDREL=[['ir','Immediate release','immediate release'],['er','Extended release','extended release']];
 const MOODS=['Very low','Low','Slightly low','Steady','Slightly high','High','Very high'];
